@@ -14,5 +14,6 @@
 # personal session logs stay local
 session_log.md
 session_log.pdf
+testAnswers.txt
 # compiled Java
 *.class
