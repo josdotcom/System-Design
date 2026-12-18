@@ -59,6 +59,6 @@ Then I'll review it the way an interviewer would.
 ## Review questions (Sat, after it runs). Write the answers in `library/review.md`
 1. Tomorrow we add `DVD`s that can also be borrowed. What changes in your code?
 2. Faculty should pay no late fee. How many existing lines do you change? (If the answer is "an `if` in the service", look at SOLID **O** again.)
-3. Where would "reserve a book and get notified when a copy comes back" go? (Observer pattern, Week 3.)
-4. Two members try to borrow the last copy at the same instant. What can go wrong? (Just think about it. Concurrency is Week 5.)
+3. Where would "reserve a book and get notified when a copy comes back" go? (Observer pattern, Week 3.) **Preview, answer it after Week 3 `lld_notes.md` §3 Observer** (it wasn't taught yet in Week 2).
+4. Two members try to borrow the last copy at the same instant. What can go wrong? (Just think about it. Concurrency is Week 5.) **Preview, answer it after Week 5 `lld_notes.md` §4–§6** (it wasn't taught yet in Week 2).
 5. Which SOLID principle does each of these follow in your code: the `MemberType` enum, the fee interface, passing in the clock?
