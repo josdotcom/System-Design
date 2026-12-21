@@ -4,7 +4,7 @@ Week 4 made copies of the data (**replication**) and split it across machines (*
 1. The copies are on different machines. When the network between them breaks, or is just slow, **what does a reader see?** (CAP, PACELC, consistency models)
 2. When you add or remove a shard, **how much data has to move?** (consistent hashing)
 
-> **Haven't read Week 4 HLD yet?** You need only two ideas from it. **Replication:** the same data is copied onto several machines (one *primary* takes writes, *replicas* copy them), so reads scale and a dead machine doesn't lose data. **Sharding:** the data is split, so machine 1 holds users A–M and machine 2 holds N–Z, because one machine can't hold or serve it all. Week 4 `hld_notes.md` §3–§4 has the details (it's in the backlog).
+> **Haven't read Week 4 HLD yet?** You need only two ideas from it. **Replication:** the same data is copied onto several machines (one *primary* takes writes, *replicas* copy them), so reads scale and a dead machine doesn't lose data. **Sharding:** the data is split, so machine 1 holds users A–M and machine 2 holds N–Z, because one machine can't hold or serve it all. Week 4 `hld_notes.md` §3–§4 has the details.
 
 ---
 

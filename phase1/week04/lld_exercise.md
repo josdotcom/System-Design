@@ -2,7 +2,7 @@
 
 Think of the ordering screen at a coffee chain like Third Wave or Blue Tokai. Code goes in `D:\sysDes\phase1\week04\cafe\`. Java.
 
-Use the 4-step method from **Week 2** `lld_notes.md` §1: nouns → fields → verbs and owners → rules. If you haven't read it yet (it's first in the backlog's suggested order), read it before Part A.
+Use the 4-step method from **Week 2** `lld_notes.md` §1: nouns → fields → verbs and owners → rules. If you haven't read it yet, read it before Part A.
 
 ## Requirements
 1. **Menu.** Base drinks: `Espresso` ₹120, `Latte` ₹180, `Cold Coffee` ₹160. Add-ons: `Extra shot` +₹40, `Oat milk` +₹50, `Whipped cream` +₹30, `Caramel syrup` +₹25. A drink can have **any number of add-ons, in any combination, including the same one twice** (two extra shots). A drink's description lists the base and its add-ons, e.g. `Latte + Oat milk + Extra shot`, and its price includes them.

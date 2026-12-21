@@ -83,7 +83,7 @@ class OrderService {
 
 // Main decides which one:  new OrderService(new PerKg());
 ```
-A new rule = a new class + one changed line in `Main`. The service isn't edited. That's the "Open/Closed" principle from Week 2 in action. (The full Strategy and Factory notes are in Week 3 `lld_notes.md` §1–§2, in your backlog.)
+A new rule = a new class + one changed line in `Main`. The service isn't edited. That's the "Open/Closed" principle from Week 2 in action. (The full Strategy and Factory notes are in Week 3 `lld_notes.md` §1–§2.)
 
 ---
 

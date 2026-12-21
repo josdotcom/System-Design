@@ -2,8 +2,8 @@
 
 ```mermaid
 flowchart LR
-    P1["<b>PHASE 1</b><br/>Interview-ready<br/>Wk 1–8 · Nov 9 – Jan 3<br/>~160 hrs"] --> M["🎯 <b>MIDTERM</b><br/>Wk 9<br/>Jan 4–10"]
-    M --> P2["<b>PHASE 2</b><br/>Strong offer + interviewing<br/>Wk 10–25 · Jan 11 – May 2<br/>~320 hrs"] --> F["🏁 <b>FINAL</b><br/>Wk 26<br/>May 3–9"]
+    P1["<b>PHASE 1</b><br/>Interview-ready<br/>Wk 1–8 · Nov 9 – Mar 14<br/>(Feb off, 2 buffer weeks)"] --> M["🎯 <b>MIDTERM</b><br/>Wk 9<br/>Mar 22–28"]
+    M --> P2["<b>PHASE 2</b><br/>Strong offer + interviewing<br/>Wk 10–25 · Mar 29 – Jul 18<br/>~320 hrs"] --> F["🏁 <b>FINAL</b><br/>Wk 26<br/>Jul 19–25"]
     style M fill:#ffe0e0,stroke:#d33
     style F fill:#ffe0e0,stroke:#d33
     style P1 fill:#e3f0ff,stroke:#3498db
@@ -30,12 +30,26 @@ Overall split ≈ **DSA 50% · LLD 25% · HLD 20% · Behavioral/AI 5%**. In Phas
 |---|---|---|---|---|
 | 1 | Nov 9–15 | Arrays & Hashing, Prefix Sum, Two Pointers | How the web works, latency numbers, back-of-envelope estimation | C# → Java bridge, OOP pillars, interfaces vs abstract classes |
 | 2 | Nov 16–22 | Sliding Window, Stack, Monotonic Stack | Scaling: vertical/horizontal, load balancers, stateless services | SOLID (each principle with a code example that breaks it and a fix) |
-| 3 | Nov 23–29 | Binary Search (incl. on the answer), Linked List | Caching: strategies, eviction, CDN, Redis | Patterns I: Strategy, Factory, Singleton, Builder, Observer |
-| 4 | Nov 30–Dec 6 | Trees: DFS/BFS, BST, LCA, serialization | Databases: SQL vs NoSQL, indexes, replication, sharding | Patterns II: State, Decorator, Adapter, Command, Chain of Responsibility. UML class diagrams |
-| 5 | Dec 7–13 | Heaps/Top-K, Intervals, Greedy, Trie | CAP/PACELC, consistency models, consistent hashing | **Machine coding #1: Parking Lot** (90 min, timed) + Java concurrency basics |
-| 6 | Dec 14–20 | Graphs: BFS/DFS, Topo sort, Union-Find, Dijkstra | Message queues & Kafka, async processing, API design (REST/gRPC), idempotency | **Machine coding #2: Splitwise** + **#3: Snake & Ladder** |
-| 7 | Dec 21–27 *(light: holidays)* | Backtracking + 1-D DP | HLD framework + **Design: URL Shortener, Rate Limiter** | **Machine coding #4: BookMyShow** (seat locking, concurrency) |
-| 8 | Dec 28–Jan 3 | 2-D DP, DP on strings, knapsack + **mixed timed sets** | **Design: WhatsApp/Chat, News Feed, Notification System** | **Machine coding #5: LRU Cache + Rate Limiter** (thread-safe) |
+| 3 | Dec 28 – Jan 3 | Binary Search (incl. on the answer), Linked List | Caching: strategies, eviction, CDN, Redis | Patterns I: Strategy, Factory, Singleton, Builder, Observer |
+| 4 | Jan 4–10 | Trees: DFS/BFS, BST, LCA, serialization | Databases: SQL vs NoSQL, indexes, replication, sharding | Patterns II: State, Decorator, Adapter, Command, Chain of Responsibility. UML class diagrams |
+| 5 | Jan 11–17 | Heaps/Top-K, Intervals, Greedy, Trie | CAP/PACELC, consistency models, consistent hashing | **Machine coding #1: Parking Lot** (90 min, timed) + Java concurrency basics |
+| 6 | Jan 18–24 | Graphs: BFS/DFS, Topo sort, Union-Find, Dijkstra | Message queues & Kafka, async processing, API design (REST/gRPC), idempotency | **Machine coding #2: Splitwise** + **#3: Snake & Ladder** |
+| 7 | Jan 25–31 *(lighter week)* | Backtracking + 1-D DP | HLD framework + **Design: URL Shortener, Rate Limiter** | **Machine coding #4: BookMyShow** (seat locking, concurrency) |
+| 8 | Mar 8–14 | 2-D DP, DP on strings, knapsack + **mixed timed sets** | **Design: WhatsApp/Chat, News Feed, Notification System** | **Machine coding #5: LRU Cache + Rate Limiter** (thread-safe) |
+
+**Timetable re-based on Dec 21, 2026.** Week 2 was finished and revised Dec 21–27; Week 3 starts Dec 28. February 2027 is a holiday (no study). Two buffer weeks sit before the midterm. Dates are fixed: a missed day is caught up inside the same week, and there's no backlog.
+
+| Dates | What |
+|---|---|
+| Dec 21–27 | Finish + revise Week 2 (and close every open Week 1 item) |
+| Dec 28 – Jan 31 | Weeks 3–7 |
+| **Feb 1–28** | **Holiday: no study** |
+| Mar 1–7 | **Buffer 1**: warm-up after the break, revise Weeks 1–7, redo every 🟡/R problem |
+| Mar 8–14 | Week 8 |
+| Mar 15–21 | **Buffer 2**: anything left + timed mocks |
+| Mar 22–28 | 🎯 Midterm |
+| Mar 29 – Jul 18 | Phase 2 (Weeks 10–25) |
+| Jul 19–25 | 🏁 Final |
 
 **Running alongside Phase 1: job search starts in Week 1** (changed Nov 8: the market is slow and hiring takes months, so start the pipeline now). Budget about 1.5 hrs/week, mostly on weekends.
 
@@ -52,7 +66,7 @@ Overall split ≈ **DSA 50% · LLD 25% · HLD 20% · Behavioral/AI 5%**. In Phas
 
 ---
 
-## 🎯 MIDTERM (Week 9: Jan 4–10, 2027)
+## 🎯 MIDTERM (Week 9: Mar 22–28, 2027)
 
 | Paper | Format | Pass bar |
 |---|---|---|
@@ -62,7 +76,7 @@ Overall split ≈ **DSA 50% · LLD 25% · HLD 20% · Behavioral/AI 5%**. In Phas
 | HLD | 45 min, e.g. "Design Instagram", using the framework | Requirements → estimates → API → data model → diagram → 2 deep dives |
 | Behavioral | 5 STAR stories | Each under 2 min with a clear result |
 
-I'll write the actual exam papers in Week 8.
+The papers are written (`phase1/week09/`). Don't open them before their day.
 **Result:**
 - **Pass** → start applying to target companies. Phase 2 becomes "level-up while interviewing".
 - **Partial** → Phase 2 opens with 2 remedial weeks on the failed papers.
@@ -90,7 +104,7 @@ I'll write the actual exam papers in Week 8.
 
 ---
 
-## 🏁 FINAL (Week 26: May 3–9, 2027)
+## 🏁 FINAL (Week 26: Jul 19–25, 2027)
 
 A full FAANG-style loop: 2 DSA rounds (incl. 1 hard), 1 AI-assisted coding round, 1 machine coding round, 1 HLD (SDE-2 bar), 1 AI system design, 1 behavioral.
 By then you should have **~350 DSA problems, 10 machine coding builds, 20+ HLD designs, 1 deployed Java project.**
