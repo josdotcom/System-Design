@@ -4,7 +4,7 @@ This week has **two machine-coding rounds**: Snake & Ladder (Thursday, 60 minute
 
 > **Haven't done Week 5 LLD (Parking Lot) yet?** You need two ideas from it.
 > **The round:** you get a problem, ~10 minutes to ask questions and sketch classes, then you code something that **runs** with a `Main` demo. They grade, roughly in order: it runs and is correct → clean classes with one job each → easy to extend (interfaces for the rules that change) → edge cases and exceptions → thread safety if asked.
-> **Concurrency:** two threads doing "check, then act" on shared data (e.g. "is this spot free? then take it") can both pass the check. Fix it with one atomic call (`putIfAbsent`, `merge`) or a lock (`synchronized`) around the whole check-and-act. Week 5 `lld_notes.md` §4–§6 has the details (it's in the backlog).
+> **Concurrency:** two threads doing "check, then act" on shared data (e.g. "is this spot free? then take it") can both pass the check. Fix it with one atomic call (`putIfAbsent`, `merge`) or a lock (`synchronized`) around the whole check-and-act. Week 5 `lld_notes.md` §4–§6 has the details.
 
 ---
 

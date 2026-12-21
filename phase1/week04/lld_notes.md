@@ -1,6 +1,6 @@
 # Week 4 LLD Notes: Design Patterns II + UML Class Diagrams
 
-Same format as Week 3: **the smell → the pattern → Java code → when NOT to use it → the interview line.** If you haven't read Week 3's notes (Strategy, Factory, Observer, Singleton, Builder) yet, read at least §1 Strategy first. It's in the backlog, and three of this week's patterns are easiest to understand as "like Strategy, but…".
+Same format as Week 3: **the smell → the pattern → Java code → when NOT to use it → the interview line.** If you haven't read Week 3's notes (Strategy, Factory, Observer, Singleton, Builder) yet, read at least §1 Strategy first. Three of this week's patterns are easiest to understand as "like Strategy, but…".
 
 The examples use different domains on purpose. Your exercise (the café) is yours to design.
 

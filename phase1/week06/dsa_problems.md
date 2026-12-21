@@ -26,7 +26,7 @@ Time limits: E 15m · M 25m · H 40m.
 
 ⭐ = asked very often, so make sure you can do it cold.
 
-**No redo is scheduled this week.** The overdue redos (#155, #560, #567, #424) are in the backlog at the end of the README, at the top of the suggested order.
+**No redo is scheduled this week.**
 
 **Before coding, say these three things** (they're steps 1–2 of the checklist this week):
 1. **What are the nodes and what are the edges?** ("Each cell is a node, edges go to the 4 neighbours." "Each word is a node, an edge joins words one letter apart.")

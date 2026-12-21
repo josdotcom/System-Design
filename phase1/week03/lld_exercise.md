@@ -2,7 +2,7 @@
 
 A small version of what Zerodha, Groww or TradingView do. Code goes in `D:\sysDes\phase1\week03\alerts\`. Java.
 
-Use the 4-step method from **Week 2** `lld_notes.md` §1: nouns → fields → verbs and owners → rules. If you haven't read it yet (it's in the Week 2 backlog), read it before Part A, because Part A depends on it.
+Use the 4-step method from **Week 2** `lld_notes.md` §1: nouns → fields → verbs and owners → rules. If you haven't read it yet, read it before Part A, because Part A depends on it.
 
 ## Requirements
 1. The system tracks **stocks**: a symbol (`"TCS"`) and a current price.

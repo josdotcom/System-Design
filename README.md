@@ -26,6 +26,8 @@ Time budget: **~20 hours/week** (2 h on weekdays, 5 h on Saturday and Sunday). T
 
 ```
 README.md          ← this file
+HOW_TO_USE.md      ← how to run the course with Claude as your tutor (setup prompts)
+templates/         ← HLD interview framework, weekly review template, C++ starter
 00_SYLLABUS.md     ← the 26-week plan, exam formats and pass bars
 01_MARKET.md       ← what the SDE interview market looks like and why the syllabus is shaped this way
 phase1/weekNN/     ← one folder per week
@@ -50,12 +52,15 @@ New weeks are added one at a time, so the material can be adjusted to the weak s
 
 ## How to use it
 
+**Using it with Claude as your tutor?** Start with [`HOW_TO_USE.md`](HOW_TO_USE.md): setup prompts to paste into your own Claude, the tutoring rules, and how a normal week runs.
+
+
 1. Follow `phase1/weekNN/README.md` day by day.
 2. Track every problem: solved alone, needed a hint, or read the solution.
 3. On Sunday, take that week's `test.md` closed book and self-grade it.
 4. Review the week: what was slow, what kept going wrong. Let that decide what the next week focuses on.
 
-Fallen behind? Don't skip ahead and don't cut topics. Keep the unfinished items as a backlog and clear it alongside the next week.
+Fallen behind? Don't skip ahead and don't cut topics. Catch up **inside the same week** (evenings, the weekend). The next week starts only when this one is done, and there's no backlog pile.
 
 ## The rules
 
