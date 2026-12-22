@@ -4,14 +4,14 @@ Write your answers on paper or in a separate file. Then open the answer key and 
 
 ## Part A: DSA (8 marks)
 1. (2) This is meant to solve #90 Subsets II (`nums` is sorted). Run it by hand on `[1, 2, 2]`: write every subset it outputs, in order. Which correct subsets are missing? Fix it by changing one thing.
-```cpp
-void backtrack(int start, vector<int>& nums) {
-    result.push_back(path);
-    for (int i = start; i < nums.size(); i++) {
+```java
+void backtrack(int start, int[] nums) {
+    result.add(new ArrayList<>(path));
+    for (int i = start; i < nums.length; i++) {
         if (i > 0 && nums[i] == nums[i - 1]) continue;
-        path.push_back(nums[i]);
+        path.add(nums[i]);
         backtrack(i + 1, nums);
-        path.pop_back();
+        path.remove(path.size() - 1);
     }
 }
 ```

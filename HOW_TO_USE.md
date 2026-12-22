@@ -15,7 +15,7 @@ You can use it the same way. This page explains how to get started, and gives yo
 | `01_MARKET.md` | why the syllabus looks the way it does (what SDE interviews ask today) |
 | `phase1/week01` … `week08` | the 8 teaching weeks of Phase 1: daily checklist, notes, problems, exercise, test |
 | `phase1/week09` | the **midterm**: 5 papers (don't open them until their day, see §6) |
-| `templates/` | the HLD interview framework, a weekly review template, a C++ starter |
+| `templates/` | the HLD interview framework, a weekly review template, a Java DSA starter |
 | `pdf/` | a PDF of every file, for offline reading |
 
 **Not in the repo:**
@@ -23,15 +23,15 @@ You can use it the same way. This page explains how to get started, and gives yo
 - **A progress tracker.** The original was a personal Excel file. Your Claude can build you one in a minute (§3).
 - **Personal logs and answers.** They're kept out on purpose.
 
-**The dates in the files belong to the original learner** (Week 1 started Nov 9, 2026, then the plan was re-dated). Ignore them, or ask your Claude to re-date everything to your own start (§3).
+**The dates in the files start on Monday, Dec 28, 2026** (Week 1, Day 1). Starting on another day? Ask your Claude to re-date everything to your own start (§3).
 
 ---
 
 ## 2. Before you start
 
 - **Time:** the plan assumes **~20 hours/week**: about 2 h on weekdays, 5 h on Saturday and Sunday. If you have less, say so in the setup prompt and Claude will stretch the plan. Don't silently skip things.
-- **Languages:** DSA in **C++**, LLD in **Java**. You can switch (e.g. DSA in Java or Python) — say so in the setup prompt.
-- **Tools:** a LeetCode account, a C++ compiler (g++) and a JDK (21+) with an IDE.
+- **Languages:** **Java** for both DSA and LLD. You can switch (e.g. DSA in C++ or Python) — say so in the setup prompt.
+- **Tools:** a LeetCode account and a JDK (21+) with an IDE.
 - **Level:** written for engineers with 0–2 years of experience, starting from **zero in system design**.
 
 ---
@@ -53,10 +53,10 @@ I want to follow the 26-week interview-prep course in this repo, with you as my 
 Read README.md, HOW_TO_USE.md and 00_SYLLABUS.md first.
 
 About me:
-- Experience: [e.g. 1 year, backend .NET]
+- Experience: [e.g. 1 year, backend in Go / Node.js, a little Spring Boot]
 - Target roles: [e.g. SDE-1/SDE-2 at product companies]
 - Hours per week: [e.g. 15] — weekdays [x h], weekends [y h]
-- Languages: DSA in [C++], LLD in [Java]
+- Languages: DSA in [Java], LLD in [Java]
 - Start date (a Monday): [YYYY-MM-DD]
 - Dates I can't study: [e.g. a holiday month]
 - What I already know well / not at all: [...]

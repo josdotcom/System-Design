@@ -4,7 +4,7 @@ Write your answers on paper or in a separate file. Then open the answer key and 
 
 ## Part A: DSA (8 marks)
 1. (2) This code is meant to return the first index with `nums[i] >= target`. Find an input where it never stops, and fix it.
-```cpp
+```java
 int lo = 0, hi = n;
 while (lo < hi) {
     int mid = (lo + hi) / 2;
@@ -44,16 +44,16 @@ double shippingCost(String courier, double kg) {
 
 **2.** `lo = max(nums)` (a part must hold at least the biggest element), `hi = sum(nums)` (one part holds everything, which always works). `feasible(x)` = greedily fill parts left to right, starting a new part whenever adding the next number would go over `x`, then check `parts <= k`. Monotonic: if every part can stay ≤ x with ≤ k parts, it can also stay ≤ x + 1 (same split works). Find the first `x` where `feasible` is true. O(n log(sum)). (1 mark: lo/hi, 1 mark: feasible + monotonic reason.)
 
-**3.** Once both are in the cycle, each step `fast` gains exactly 1 position on `slow` (+2 vs +1), so the gap (counted along the cycle) shrinks by 1 every step: d, d−1, …, 1, 0. It can't skip from 1 to −1, because it only changes by 1. So they meet within one lap of the cycle. Without a cycle, `fast` reaches `nullptr` first.
+**3.** Once both are in the cycle, each step `fast` gains exactly 1 position on `slow` (+2 vs +1), so the gap (counted along the cycle) shrinks by 1 every step: d, d−1, …, 1, 0. It can't skip from 1 to −1, because it only changes by 1. So they meet within one lap of the cycle. Without a cycle, `fast` reaches `null` first.
 
 **4.**
-```cpp
-ListNode* middleNode(ListNode* head) {
-    ListNode* slow = head;
-    ListNode* fast = head;
-    while (fast && fast->next) {
-        slow = slow->next;
-        fast = fast->next->next;
+```java
+ListNode middleNode(ListNode head) {
+    ListNode slow = head;
+    ListNode fast = head;
+    while (fast != null && fast.next != null) {
+        slow = slow.next;
+        fast = fast.next.next;
     }
     return slow;
 }

@@ -23,16 +23,16 @@
 **When:** "have I seen X before?", "count occurrences", "group things by some property", "find a pair that sums to …".
 **Trade:** O(n) extra space to turn an O(n²) search into O(n).
 
-```cpp
+```java
 // Two Sum: store what you've seen; for each x, look up its complement.
-vector<int> twoSum(vector<int>& a, int target) {
-    unordered_map<int,int> idx;                    // value -> index
-    for (int i = 0; i < (int)a.size(); i++) {
-        auto it = idx.find(target - a[i]);
-        if (it != idx.end()) return {it->second, i};
-        idx[a[i]] = i;                             // insert AFTER checking (so we don't use the same element twice)
+int[] twoSum(int[] a, int target) {
+    Map<Integer, Integer> idx = new HashMap<>();   // value -> index
+    for (int i = 0; i < a.length; i++) {
+        Integer j = idx.get(target - a[i]);        // null if it's not there
+        if (j != null) return new int[]{j, i};
+        idx.put(a[i], i);                          // insert AFTER checking (so we don't use the same element twice)
     }
-    return {};
+    return new int[0];
 }
 ```
 
@@ -40,10 +40,15 @@ vector<int> twoSum(vector<int>& a, int target) {
 
 **Longest Consecutive Sequence trick:** put everything in a set. Only start counting from `x` if `x-1` is *not* in the set, so each number is visited at most twice → O(n).
 
-**C++ gotchas**
-- `m[key]` **inserts** a default value if the key is missing. Use `m.count(key)` or `m.find(key)` when you're only checking.
-- `unordered_map` has worst-case O(n) per operation (hacked inputs on Codeforces). On LeetCode this is fine. `map` is O(log n) and ordered.
-- For lowercase letters, `int cnt[26]{}` beats a map: faster and simpler.
+**Java gotchas**
+- `m.get(key)` returns **`null`** if the key is missing, and `int x = m.get(key)` then throws `NullPointerException`. Use `getOrDefault(key, 0)`, or `containsKey(key)` when you're only checking.
+- Counting: `m.merge(key, 1, Integer::sum)` is the short way to write `m.put(key, m.getOrDefault(key, 0) + 1)`.
+- Never compare two `Integer`s from a map or list with `==` (it compares references, and only *seems* to work for -128..127). Use `.equals()`, or store one in an `int` first. Same for strings: `a.equals(b)`.
+- `HashMap` is O(1) on average. `TreeMap` is O(log n), sorted by key, and has `floorKey` / `ceilingKey`.
+- For lowercase letters, `int[] cnt = new int[26]` with `cnt[c - 'a']++` beats a map: faster and simpler.
+- An `int[]` can't be a useful map key (it's compared by reference). Turn it into a string first: `Arrays.toString(cnt)`.
+- Lengths: `arr.length` (array), `s.length()` (string), `list.size()` (collection).
+- `Arrays.sort(int[])` can't take a comparator. For a custom order, sort an `Integer[]`, an `int[][]` or a list, and compare with `Integer.compare(a, b)`, not `a - b` (that can overflow).
 
 ---
 
@@ -56,21 +61,23 @@ vector<int> twoSum(vector<int>& a, int target) {
 sum(l..r) = k ⇔ pre[r+1] − pre[l] = k ⇔ **pre[l] = pre[r+1] − k**.
 So while walking, count how many earlier prefixes equal `current − k`. This works **with negative numbers**, unlike sliding window.
 
-```cpp
-int subarraySum(vector<int>& a, int k) {
-    unordered_map<long long,int> seen{{0, 1}};     // empty prefix: sum 0, seen once
-    long long cur = 0; int ans = 0;
+```java
+int subarraySum(int[] a, int k) {
+    Map<Long, Integer> seen = new HashMap<>();
+    seen.put(0L, 1);                               // empty prefix: sum 0, seen once
+    long cur = 0;
+    int ans = 0;
     for (int x : a) {
         cur += x;
-        if (auto it = seen.find(cur - k); it != seen.end()) ans += it->second;
-        seen[cur]++;
+        ans += seen.getOrDefault(cur - k, 0);
+        seen.merge(cur, 1, Integer::sum);          // count[cur]++
     }
     return ans;
 }
 ```
 
 **Variations you'll meet:**
-- Count of subarrays divisible by k → store `((cur % k) + k) % k` (the `+ k` fixes negative remainders in C++).
+- Count of subarrays divisible by k → store `((cur % k) + k) % k` (the `+ k` fixes negative remainders, which Java gives too: `-3 % 5` is `-3`).
 - Longest subarray with sum k → store the **first index** each prefix value was seen (#523 uses this too).
 - Product except self (#238) → a prefix product from the left times a suffix product from the right, with no division.
 
@@ -81,18 +88,19 @@ int subarraySum(vector<int>& a, int k) {
 Three shapes. Learn to recognize which one you're looking at.
 
 **(a) Opposite ends** (sorted array or palindrome): `l = 0, r = n-1`, move one of them based on a comparison.
-```cpp
+```java
 // Two Sum II (sorted): too small → move l right; too big → move r left.
 while (l < r) {
     int s = a[l] + a[r];
-    if (s == t) return {l+1, r+1};
-    (s < t) ? l++ : r--;
+    if (s == t) return new int[]{l + 1, r + 1};
+    if (s < t) l++;
+    else r--;
 }
 ```
 *Why it's correct:* if `a[l] + a[r] < t`, then `a[l]` can't pair with anything (r is the largest left), so drop it.
 
 **(b) Read / write (same direction):** `w` = next slot to write, `r` scans. Used for in-place filtering (#26, #283).
-```cpp
+```java
 int w = 0;
 for (int r = 0; r < n; r++) if (keep(a[r])) a[w++] = a[r];
 ```
@@ -107,9 +115,9 @@ for (int r = 0; r < n; r++) if (keep(a[r])) a[w++] = a[r];
 
 ## 4. Bonus: Kadane (#53)
 "Best subarray ending here" = max(x, best ending at previous + x). Track the global max.
-```cpp
+```java
 int best = a[0], cur = a[0];
-for (int i = 1; i < n; i++) { cur = max(a[i], cur + a[i]); best = max(best, cur); }
+for (int i = 1; i < n; i++) { cur = Math.max(a[i], cur + a[i]); best = Math.max(best, cur); }
 ```
 This is your first taste of DP. In Week 7 you'll see it's a 1-D DP with O(1) space.
 
@@ -121,12 +129,15 @@ Keep a candidate and a count. When the count is 0, the next element becomes the 
 Then you don't need comparison sorting (O(n log n)). Make an array indexed by the value and drop each item into its slot.
 
 **Example: sort students by score (0–100).**
-```cpp
-vector<vector<string>> bucket(101);          // index = score
-for (auto& [name, score] : students)
-    bucket[score].push_back(name);           // O(1) per student
-for (int s = 100; s >= 0; s--)               // walk high → low
-    for (auto& name : bucket[s]) cout << name << " ";
+```java
+record Student(String name, int score) {}
+
+List<List<String>> bucket = new ArrayList<>();       // index = score
+for (int s = 0; s <= 100; s++) bucket.add(new ArrayList<>());
+for (Student st : students)
+    bucket.get(st.score()).add(st.name());           // O(1) per student
+for (int s = 100; s >= 0; s--)                       // walk high → low
+    for (String name : bucket.get(s)) System.out.print(name + " ");
 ```
 Time **O(n + R)**, where R is the size of the range. Space **O(n + R)**. When R ≤ n this is **O(n)**, which beats O(n log n).
 

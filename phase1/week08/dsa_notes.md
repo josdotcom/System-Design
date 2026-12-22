@@ -8,7 +8,7 @@ Last week's 1-D DP had one changing thing (the index `i`, or the amount). This w
 > 3. **Base case:** the smallest cells you can fill without the formula (`dp[0] = 0`).
 > 4. **Order:** fill the cells so that whatever a cell needs is already filled (left to right, here).
 >
-> Recursion + memo (top-down) and a table (bottom-up) are the same answer. Write whichever you can explain; the table is usually shorter in C++ and has no recursion-depth risk.
+> Recursion + memo (top-down) and a table (bottom-up) are the same answer. Write whichever you can explain; the table is usually shorter and has no recursion-depth risk.
 
 ---
 
@@ -24,17 +24,17 @@ Last week's 1-D DP had one changing thing (the index `i`, or the amount). This w
 - **Base case:** the first row and the first column have only one way in (all from the left, or all from above).
 - **Order:** row by row, left to right. Both cells you need (above, left) are already done.
 
-```cpp
+```java
 // #64 Minimum Path Sum
-int minPathSum(vector<vector<int>>& grid) {
-    int R = grid.size(), C = grid[0].size();
-    vector<vector<int>> dp(R, vector<int>(C));
+int minPathSum(int[][] grid) {
+    int R = grid.length, C = grid[0].length;
+    int[][] dp = new int[R][C];
     for (int r = 0; r < R; r++) {
         for (int c = 0; c < C; c++) {
             if (r == 0 && c == 0)  dp[r][c] = grid[0][0];
             else if (r == 0)       dp[r][c] = dp[r][c-1] + grid[r][c];   // only from the left
             else if (c == 0)       dp[r][c] = dp[r-1][c] + grid[r][c];   // only from above
-            else                   dp[r][c] = min(dp[r-1][c], dp[r][c-1]) + grid[r][c];
+            else                   dp[r][c] = Math.min(dp[r-1][c], dp[r][c-1]) + grid[r][c];
         }
     }
     return dp[R-1][C-1];
@@ -77,7 +77,7 @@ Biggest side 2 → return the **area**, 4. (Classic slip: returning the side.)
 Any problem that compares or combines **two strings** `a` (length n) and `b` (length m):
 - **State:** `dp[i][j]` = the answer for the **first `i` letters of `a`** and the **first `j` letters of `b`**.
 - The table is `(n+1) × (m+1)`. Row 0 and column 0 mean "an empty prefix". **That extra row and column are the base case**, and they remove all the `i-1 < 0` special cases.
-- `a[i-1]` is the `i`-th letter (the table is shifted by one from the string). Say this out loud; it's the most common bug.
+- `a[i-1]` (in Java: `a.charAt(i - 1)`) is the `i`-th letter (the table is shifted by one from the string). Say this out loud; it's the most common bug.
 - **Order:** row by row, left to right. Every cell looks only at up, left, and up-left.
 
 ### #1143 Longest Common Subsequence
@@ -97,14 +97,14 @@ Any problem that compares or combines **two strings** `a` (length n) and `b` (le
 | d | 0 | 1 | 2 | 2 |
 | e | 0 | 1 | 2 | **3** |
 
-```cpp
-int longestCommonSubsequence(string a, string b) {
-    int n = a.size(), m = b.size();
-    vector<vector<int>> dp(n + 1, vector<int>(m + 1, 0));
+```java
+int longestCommonSubsequence(String a, String b) {
+    int n = a.length(), m = b.length();
+    int[][] dp = new int[n + 1][m + 1];          // starts as all zeros: the base case is done
     for (int i = 1; i <= n; i++)
         for (int j = 1; j <= m; j++)
-            dp[i][j] = (a[i-1] == b[j-1]) ? dp[i-1][j-1] + 1
-                                          : max(dp[i-1][j], dp[i][j-1]);
+            dp[i][j] = (a.charAt(i-1) == b.charAt(j-1)) ? dp[i-1][j-1] + 1
+                                                        : Math.max(dp[i-1][j], dp[i][j-1]);
     return dp[n][m];
 }
 ```
@@ -136,7 +136,7 @@ Answer 3 (replace h → r, delete r, delete e). If you can't remember which neig
 
 ### #97 Interleaving String
 Can `s3` be made by weaving `s1` and `s2` together, keeping each one's letter order?
-- First check `s1.size() + s2.size() == s3.size()`; if not, return false.
+- First check `s1.length() + s2.length() == s3.length()`; if not, return false.
 - **State:** `dp[i][j]` = can the first `i + j` letters of `s3` be made from the first `i` of `s1` and the first `j` of `s2`?
 - **Transition:** the last letter `s3[i+j-1]` came from `s1` or from `s2`:
   `dp[i][j] = (dp[i-1][j] && s1[i-1] == s3[i+j-1]) || (dp[i][j-1] && s2[j-1] == s3[i+j-1])`
@@ -161,13 +161,13 @@ The 2-D table: `dp[i][s]` = the answer using only the first `i` items, for sum/c
 ### One row, and why the loop direction matters
 Every row only reads the row above, so one 1-D array is enough. Then the **loop direction** decides which row you're reading:
 
-```cpp
-// 0/1: each number once. s goes DOWN.
+```java
+// 0/1 (dp is boolean[]): each number once. s goes DOWN.
 for (int x : nums)
     for (int s = target; s >= x; s--)
         dp[s] = dp[s] || dp[s - x];       // dp[s - x] is still the OLD value (this x not used yet)
 
-// unbounded: each coin many times. s goes UP.
+// unbounded (dp is a counting array): each coin many times. s goes UP.
 for (int c : coins)
     for (int s = c; s <= amount; s++)
         dp[s] += dp[s - c];               // dp[s - c] may already include this coin, that's allowed
@@ -197,7 +197,7 @@ Count the ways to make `amount` (unlimited coins). `dp[0] = 1`, coins in the **o
 **The trap:** if you swap the loops (amount outside, coins inside), you count **orders**: 1+2 and 2+1 become two different ways, and you get 9 instead of 4. Coins outside means each combination is built in one fixed coin order, so it's counted once. Be ready to explain this; it's the follow-up interviewers ask.
 
 ### Overflow
-Counting problems grow fast. LeetCode promises #518's answer fits in a signed 32-bit int, but the **middle** values of `dp` don't always; use `unsigned long long` or `long long` for the array if you're not sure (or say "I'd check the constraints"). For #416 (`bool`) there's nothing to overflow.
+Counting problems grow fast. LeetCode promises #518's answer fits in a signed 32-bit int, but the **middle** values of `dp` don't always; use a `long[]` if you're not sure (or say "I'd check the constraints"). For #416 (`boolean`) there's nothing to overflow.
 
 ---
 
@@ -206,11 +206,11 @@ Counting problems grow fast. LeetCode promises #518's answer fits in a signed 32
 ### Expand around the center (learn this one first)
 Every palindrome has a center: a letter (odd length, "aba") or a gap between two letters (even length, "abba"). A string of length n has **2n − 1** centers. From each, grow outwards while the two ends match.
 
-```cpp
+```java
 // returns how many palindromes have this center; also gives you the longest one
-int expand(const string& s, int l, int r) {
+int expand(String s, int l, int r) {
     int count = 0;
-    while (l >= 0 && r < (int)s.size() && s[l] == s[r]) {
+    while (l >= 0 && r < s.length() && s.charAt(l) == s.charAt(r)) {
         count++;          // s[l..r] is a palindrome
         l--; r++;
     }
@@ -254,14 +254,14 @@ Update all three from the **old** values (compute into new variables, then assig
 If `dp[i][...]` only reads row `i-1`, keep one row (or two). Interviewers often ask "can you do better on space?" after a 2-D answer.
 - **Grid DP (#62, #64):** `dp[c]` before you update it is "the cell above"; `dp[c-1]` after it's updated is "the cell to the left". One row, O(C) space.
 - **LCS / Edit Distance:** the cell needs up-left (`dp[i-1][j-1]`) too, which one row overwrites. Keep it in a variable `prev` before you overwrite `dp[j]`:
-```cpp
+```java
 // LCS with one row
-vector<int> dp(m + 1, 0);
+int[] dp = new int[m + 1];
 for (int i = 1; i <= n; i++) {
     int prev = 0;                       // dp[i-1][0]
     for (int j = 1; j <= m; j++) {
         int temp = dp[j];               // dp[i-1][j], about to be overwritten
-        dp[j] = (a[i-1] == b[j-1]) ? prev + 1 : max(dp[j], dp[j-1]);
+        dp[j] = (a.charAt(i-1) == b.charAt(j-1)) ? prev + 1 : Math.max(dp[j], dp[j-1]);
         prev = temp;                    // becomes "up-left" for the next j
     }
 }

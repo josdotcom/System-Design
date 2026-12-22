@@ -35,5 +35,5 @@ Time limits: E 15m · M 25m · H 40m.
 
 **Self-check at the end of the week:**
 1. #35 and #875 use the same template. What is the "sorted array of false…false true…true" in #875?
-2. In #206, which node do you lose if you rewire `cur->next` before saving it?
+2. In #206, which node do you lose if you rewire `cur.next` before saving it?
 3. #143 is three easier problems glued together. Which three?

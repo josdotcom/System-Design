@@ -4,13 +4,13 @@
 
 ## 1. Tree basics + DFS
 
-```cpp
-struct TreeNode {
+```java
+class TreeNode {
     int val;
-    TreeNode* left;
-    TreeNode* right;
-    TreeNode(int v) : val(v), left(nullptr), right(nullptr) {}
-};
+    TreeNode left;
+    TreeNode right;
+    TreeNode(int val) { this.val = val; }     // left and right start as null
+}
 ```
 
 ### Words you must use correctly in an interview
@@ -26,16 +26,16 @@ struct TreeNode {
 ### The one idea: trust the recursion
 A tree is a node plus two smaller trees. So a tree function is:
 
-1. **Base case:** what's the answer for `nullptr`?
+1. **Base case:** what's the answer for `null`?
 2. **Ask the children:** call yourself on `left` and on `right`. *Assume* the answers are correct. Don't trace into them.
-3. **Combine:** build this node's answer from the two child answers and `node->val`.
+3. **Combine:** build this node's answer from the two child answers and `node.val`.
 
-```cpp
+```java
 // Count the nodes. The shape every DFS this week follows.
-int countNodes(TreeNode* node) {
-    if (!node) return 0;                     // 1. base case
-    int l = countNodes(node->left);          // 2. ask the children
-    int r = countNodes(node->right);
+int countNodes(TreeNode node) {
+    if (node == null) return 0;              // 1. base case
+    int l = countNodes(node.left);           // 2. ask the children
+    int r = countNodes(node.right);
     return 1 + l + r;                        // 3. combine
 }
 ```
@@ -54,13 +54,13 @@ Sometimes the answer at a node needs **both** children's results, but the parent
 - **return** the height (what the parent needs),
 - **update a global** `best` with `left + right` (the answer at this node).
 
-```cpp
-int best = 0;
-int height(TreeNode* node) {
-    if (!node) return 0;
-    int l = height(node->left), r = height(node->right);
-    best = max(best, l + r);      // path that bends at this node (edges)
-    return 1 + max(l, r);         // the parent can only continue down one side
+```java
+int best = 0;                          // a field of the class
+int height(TreeNode node) {
+    if (node == null) return 0;
+    int l = height(node.left), r = height(node.right);
+    best = Math.max(best, l + r);      // path that bends at this node (edges)
+    return 1 + Math.max(l, r);         // the parent can only continue down one side
 }
 ```
 (This is Week 4's pattern of the week. Expect it in #543, #110 and #124.)
@@ -74,13 +74,13 @@ int height(TreeNode* node) {
 
 ### Complexity talk
 - Time: every node is visited once → **O(n)**.
-- Space: the recursion stack is **O(h)**. Say both cases: O(log n) balanced, **O(n) skewed**. n = 10⁴ skewed means 10⁴ stack frames, which is fine in C++. With n = 10⁶ skewed you'd risk a stack overflow, and an iterative version with your own stack is the fix. Mentioning this earns points.
+- Space: the recursion stack is **O(h)**. Say both cases: O(log n) balanced, **O(n) skewed**. n = 10⁴ skewed means 10⁴ stack frames, which usually fits in Java's default thread stack. With n = 10⁵–10⁶ skewed you'd risk a `StackOverflowError`, and an iterative version with your own stack is the fix. Mentioning this earns points.
 
 ### Traps
-- Forgetting the `nullptr` base case, or returning the wrong value for it (height of empty = 0, not −1, on LeetCode).
-- Checking `node->left->val` without checking `node->left` first.
+- Forgetting the `null` base case, or returning the wrong value for it (height of empty = 0, not −1, on LeetCode).
+- Checking `node.left.val` without checking `node.left` first.
 - "A leaf" means **both** children are null (#112: a root with only a right child is *not* a leaf, so `root = [1,2]`, `target = 1` is false).
-- A global `best` that isn't reset between test cases. Make it a class member and reset it in the main function, or pass it by reference.
+- A global `best` that isn't reset between test cases. Make it a field and reset it in the main method. (Java can't pass an `int` by reference; the other option is a one-element array, `int[] best = {0}`.)
 
 ---
 
@@ -88,22 +88,22 @@ int height(TreeNode* node) {
 
 When the question says **"level"**, "row", "closest to the root" or "right side", think BFS with a queue.
 
-```cpp
-vector<vector<int>> levelOrder(TreeNode* root) {
-    vector<vector<int>> result;
-    if (!root) return result;
-    queue<TreeNode*> q;
-    q.push(root);
-    while (!q.empty()) {
+```java
+List<List<Integer>> levelOrder(TreeNode root) {
+    List<List<Integer>> result = new ArrayList<>();
+    if (root == null) return result;
+    Queue<TreeNode> q = new ArrayDeque<>();
+    q.offer(root);
+    while (!q.isEmpty()) {
         int size = q.size();                 // KEY: how many nodes are on THIS level
-        vector<int> level;
+        List<Integer> level = new ArrayList<>();
         for (int i = 0; i < size; i++) {     // process exactly this level
-            TreeNode* node = q.front(); q.pop();
-            level.push_back(node->val);
-            if (node->left)  q.push(node->left);
-            if (node->right) q.push(node->right);
+            TreeNode node = q.poll();
+            level.add(node.val);
+            if (node.left != null)  q.offer(node.left);    // ArrayDeque throws if you add null
+            if (node.right != null) q.offer(node.right);
         }
-        result.push_back(level);
+        result.add(level);
     }
     return result;
 }
@@ -156,18 +156,18 @@ flowchart TD
 ```
 Every parent–child pair looks fine (3 < 6 < 7), but 3 is in the **right** subtree of 5, so it must be > 5. The range for 3 is (6's range low = 5, high = 6) → 3 ∉ (5, 6) → invalid.
 
-```cpp
-bool valid(TreeNode* node, long long low, long long high) {
-    if (!node) return true;
-    if (node->val <= low || node->val >= high) return false;
-    return valid(node->left, low, node->val) && valid(node->right, node->val, high);
+```java
+boolean valid(TreeNode node, long low, long high) {
+    if (node == null) return true;
+    if (node.val <= low || node.val >= high) return false;
+    return valid(node.left, low, node.val) && valid(node.right, node.val, high);
 }
-// valid(root, LLONG_MIN, LLONG_MAX)
+// valid(root, Long.MIN_VALUE, Long.MAX_VALUE)
 ```
-Why `long long`: node values can be `INT_MIN` or `INT_MAX`, so `INT_MIN`/`INT_MAX` can't be the "no limit" bounds. (Or pass `TreeNode*` bounds and use `nullptr` for "no limit".) This is exactly the "magic init" trap from Week 2, #643.
+Why `long`: node values can be `Integer.MIN_VALUE` or `Integer.MAX_VALUE`, so `Integer.MIN_VALUE`/`Integer.MAX_VALUE` can't be the "no limit" bounds. (Or pass `Integer` bounds and use `null` for "no limit".) This is exactly the "magic init" trap from Week 2, #643.
 
 ### Complexity talk for BSTs
-O(h) per search, which is O(log n) **only if the tree is balanced**. Insert 1, 2, 3, 4, 5 in order and the BST is a linked list: h = n. Real systems use self-balancing trees (red-black in C++ `std::map` and Java `TreeMap`; B-trees in databases, see this week's HLD §2).
+O(h) per search, which is O(log n) **only if the tree is balanced**. Insert 1, 2, 3, 4, 5 in order and the BST is a linked list: h = n. Real systems use self-balancing trees (red-black trees in Java's `TreeMap`; B-trees in databases, see this week's HLD §2).
 
 ---
 
@@ -178,7 +178,7 @@ The LCA of `p` and `q` is the deepest node that has both of them in its subtree 
 
 **In a BST (#235):** start at the root. If both values are smaller, the LCA is on the left. Both larger, on the right. Otherwise this node is where they **split**, so it's the LCA. O(h), no recursion needed.
 
-**In any binary tree (#236):** no ordering to guide you, so ask both children. Think about **what to return** before coding: "return `p` or `q` if I find one in my subtree, otherwise `nullptr`". Then at a node:
+**In any binary tree (#236):** no ordering to guide you, so ask both children. Think about **what to return** before coding: "return `p` or `q` if I find one in my subtree, otherwise `null`". Then at a node:
 - found something on **both** sides → this node is where they split → it's the LCA.
 - found something on one side only → pass that up.
 
@@ -203,6 +203,8 @@ Turn a tree into a string and back. The idea: **preorder, with a marker for ever
     4   5
 ```
 Why the null markers matter: preorder alone (`1,2,3,4,5`) fits many different trees. With `#` for every missing child, there's exactly one tree that produces the string, so you can rebuild it by reading the tokens in the same order with the same recursion: read a token; `#` → return null; otherwise make a node, build its left from the next tokens, then its right.
+
+Build the string with a `StringBuilder`: `s += ...` in a loop copies the whole string every time, O(n²).
 
 What to say about complexity: O(n) both ways; the string has n values + n + 1 markers.
 

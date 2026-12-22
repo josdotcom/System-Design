@@ -49,7 +49,7 @@ Now the user waits ~400 ms. If email is down, messages wait in the queue and get
 
 **Rule of thumb:** if the user needs the result to continue (was the payment accepted?), keep it synchronous. If it's a side effect (email, notification, analytics, thumbnail, search index update), make it async.
 
-> **From your .NET job:** if you've used Azure Service Bus, Hangfire background jobs, or `IHostedService` workers reading a queue, that's this pattern.
+> **From your own project:** the job outreach platform's scheduler → Redis queue → worker flow, with retries, is this pattern. Use it as your example in interviews.
 
 ---
 

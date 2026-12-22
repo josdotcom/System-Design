@@ -1,4 +1,4 @@
-# Library: Review Questions (answered Dec 8 + Dec 16)
+# Library: Review Questions
 
 ## Q1. Tomorrow we add DVDs that can also be borrowed. What changes?
 

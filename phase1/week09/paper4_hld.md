@@ -1,6 +1,6 @@
 # Midterm Paper 4: HLD (45 minutes)
 
-> ## ⛔ STOP: open this only on **Fri, Mar 26**, when the timer starts.
+> ## ⛔ STOP: open this only on **Fri, Mar 12**, when the timer starts.
 > Better: tell Claude **"start midterm paper 4"**. I'll play the interviewer: I'll answer your requirement questions, and in the deep dives I'll push on "what if X fails?" and "where's the bottleneck?".
 
 &nbsp;

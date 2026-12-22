@@ -27,9 +27,10 @@ Take-home or live build (AI tools often *allowed*) → system design (often with
 
 ## 3. Your positioning
 
-- **.NET + Angular background:** you've built real backend APIs, so lead with that in HLD answers ("in my current system we…"). Moving to Java won't cost you much: C# and Java are close cousins (see `phase1/week01/lld_notes.md`).
+- **Go + Node.js backend background, a little Spring Boot:** you've shipped real production APIs, so lead with that in HLD answers ("in my current system we…"). Your best material: streaming 35 MB payloads over WebSocket in chunks, a Valkey cache with a ~70% hit rate, moving search and pagination into PostgreSQL, and replacing N+1 CouchDB updates with batches.
+- **Your gap is Java depth.** Your production stories are in other stacks, so expect "how well do you know Java?". The Go / JavaScript → Java bridge is in `phase1/week01/lld_notes.md`, daily DSA and the weekly LLD builds give you the practice, and the Phase 2 Spring Boot project gives you the proof. Until then, say plainly that your Spring Boot experience is light.
 - **Why Java for LLD:** interviewers at Indian product companies expect it, and Spring Boot opens up most backend roles.
-- **Why C++ for DSA:** it's fast and the STL is strong. This is fine everywhere. Don't switch.
+- **Why Java for DSA too:** it's accepted everywhere and fast enough, and every problem you solve also builds the Java depth you're missing. One language for DSA, machine coding and Spring Boot means less to keep in your head. Don't switch halfway.
 
 ## Sources (Nov 2026)
 - [We analyzed 2,500 tech interviews in 2026 (DEV)](https://dev.to/prachub/we-analyzed-2500-tech-interviews-in-2026-here-is-exactly-what-faang-is-asking-now-4a7l)

@@ -6,7 +6,7 @@ It covers all four areas of a typical loop:
 
 | Area | What's covered | Language |
 |---|---|---|
-| **DSA** | patterns in a building order: arrays and hashing → sliding window → binary search → trees → graphs → DP | C++ |
+| **DSA** | patterns in a building order: arrays and hashing → sliding window → binary search → trees → graphs → DP | Java |
 | **HLD** (high-level design) | scaling, load balancers, caching, databases, queues, then full designs (URL shortener, chat, news feed, …) | — |
 | **LLD** (low-level design / machine coding) | OOP, SOLID, design patterns, then timed builds (Parking Lot, Splitwise, BookMyShow, LRU cache, …) | Java |
 | **Behavioral + AI-era topics** | STAR stories, AI system design (RAG, LLM gateway), AI-assisted coding rounds | — |
@@ -27,7 +27,7 @@ Time budget: **~20 hours/week** (2 h on weekdays, 5 h on Saturday and Sunday). T
 ```
 README.md          ← this file
 HOW_TO_USE.md      ← how to run the course with Claude as your tutor (setup prompts)
-templates/         ← HLD interview framework, weekly review template, C++ starter
+templates/         ← HLD interview framework, weekly review template, Java starter
 00_SYLLABUS.md     ← the 26-week plan, exam formats and pass bars
 01_MARKET.md       ← what the SDE interview market looks like and why the syllabus is shaped this way
 phase1/weekNN/     ← one folder per week

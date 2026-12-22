@@ -14,17 +14,17 @@ Graphs reuse things you already know: BFS is the level-by-level walk from Week 4
 A tree is a graph with no cycles where every node has one parent. A general graph has neither guarantee, so **a node can be reached twice**, and that's the source of most graph bugs.
 
 ### How problems hand you a graph
-| You're given | Build this | C++ |
+| You're given | Build this | Java |
 |---|---|---|
-| a list of edges `[[0,1],[1,2]]` | an **adjacency list** | `vector<vector<int>> adj(n); for (auto& e : edges) { adj[e[0]].push_back(e[1]); adj[e[1]].push_back(e[0]); }` (one line less if directed) |
-| weighted edges `[u, v, w]` | adjacency list of pairs | `vector<vector<pair<int,int>>> adj(n); adj[u].push_back({v, w});` |
+| a list of edges `[[0,1],[1,2]]` | an **adjacency list** | `List<List<Integer>> adj = new ArrayList<>(); for (int i = 0; i < n; i++) adj.add(new ArrayList<>()); for (int[] e : edges) { adj.get(e[0]).add(e[1]); adj.get(e[1]).add(e[0]); }` (drop the last `add` if directed) |
+| weighted edges `[u, v, w]` | adjacency list of `{v, w}` pairs | `List<List<int[]>> adj` built the same way, then `adj.get(u).add(new int[]{v, w});` |
 | a grid of cells | **nothing**: the grid *is* the graph | each cell `(r, c)` is a node; its neighbours are up/down/left/right |
-| a node object with a neighbour list (#133) | nothing | follow the pointers |
+| a node object with a neighbour list (#133) | nothing | follow the references |
 
 Grid neighbours, the same 4 lines every time:
-```cpp
-int dr[4] = {-1, 1, 0, 0};
-int dc[4] = {0, 0, -1, 1};
+```java
+int[] dr = {-1, 1, 0, 0};
+int[] dc = {0, 0, -1, 1};
 for (int k = 0; k < 4; k++) {
     int nr = r + dr[k], nc = c + dc[k];
     if (nr < 0 || nr >= rows || nc < 0 || nc >= cols) continue;   // off the grid
@@ -34,29 +34,29 @@ for (int k = 0; k < 4; k++) {
 
 ### DFS: go deep, come back
 Same idea as tree DFS, plus a `visited` mark so you never enter a node twice.
-```cpp
-void dfs(int u, vector<vector<int>>& adj, vector<bool>& visited) {
+```java
+void dfs(int u, List<List<Integer>> adj, boolean[] visited) {
     visited[u] = true;
-    for (int v : adj[u])
+    for (int v : adj.get(u))
         if (!visited[v]) dfs(v, adj, visited);
 }
 ```
 On a grid you often **mark the cell itself** instead of keeping a separate array (e.g. turn `'1'` into `'0'` in #200). Say so in the interview: "I'm modifying the input. If that's not allowed, I'll use a `visited` array."
 
-**Watch the recursion depth.** A 300 × 300 grid of land can make a DFS 90,000 calls deep. That's usually fine in C++ on LeetCode, but say "for a very large grid I'd use BFS or an explicit stack to avoid stack overflow".
+**Watch the recursion depth.** A 300 × 300 grid of land can make a DFS 90,000 calls deep. Java's default thread stack is small, so this can throw `StackOverflowError`. Say "for a very large grid I'd use BFS or an explicit stack to avoid stack overflow".
 
 ### BFS: level by level
 A queue, exactly like level-order traversal in Week 4, plus `visited`:
-```cpp
-queue<int> q;
-q.push(start);
+```java
+Queue<Integer> q = new ArrayDeque<>();
+q.offer(start);
 visited[start] = true;            // mark when you PUSH, not when you pop
-while (!q.empty()) {
-    int u = q.front(); q.pop();
-    for (int v : adj[u]) {
+while (!q.isEmpty()) {
+    int u = q.poll();
+    for (int v : adj.get(u)) {
         if (!visited[v]) {
             visited[v] = true;
-            q.push(v);
+            q.offer(v);
         }
     }
 }
@@ -104,17 +104,17 @@ You need a map **original → copy** for two reasons: to find the copy of a neig
 
 ### Kahn's algorithm (BFS on in-degrees), the one to learn first
 **In-degree** = how many edges point *into* a node = how many prerequisites are still unfinished.
-```cpp
-vector<int> indeg(n, 0);
-for (int u = 0; u < n; u++) for (int v : adj[u]) indeg[v]++;
-queue<int> q;
-for (int u = 0; u < n; u++) if (indeg[u] == 0) q.push(u);   // nothing to wait for
-vector<int> order;
-while (!q.empty()) {
-    int u = q.front(); q.pop();
-    order.push_back(u);
-    for (int v : adj[u])
-        if (--indeg[v] == 0) q.push(v);     // its last prerequisite just finished
+```java
+int[] indeg = new int[n];
+for (int u = 0; u < n; u++) for (int v : adj.get(u)) indeg[v]++;
+Queue<Integer> q = new ArrayDeque<>();
+for (int u = 0; u < n; u++) if (indeg[u] == 0) q.offer(u);   // nothing to wait for
+List<Integer> order = new ArrayList<>();
+while (!q.isEmpty()) {
+    int u = q.poll();
+    order.add(u);
+    for (int v : adj.get(u))
+        if (--indeg[v] == 0) q.offer(v);     // its last prerequisite just finished
 }
 // order.size() < n  →  there's a cycle: the nodes on it never reach in-degree 0
 ```
@@ -139,25 +139,28 @@ A structure that keeps **groups** and answers two questions fast:
 
 Each node points to a parent; the root points to itself. Two nodes are in the same group if they have the same root.
 
-```cpp
-struct DSU {
-    vector<int> parent, size;
-    DSU(int n) : parent(n), size(n, 1) {
-        for (int i = 0; i < n; i++) parent[i] = i;          // everyone is their own group
+```java
+class DSU {
+    private final int[] parent, size;
+
+    DSU(int n) {
+        parent = new int[n];
+        size = new int[n];
+        for (int i = 0; i < n; i++) { parent[i] = i; size[i] = 1; }   // everyone is their own group
     }
     int find(int x) {
         if (parent[x] != x) parent[x] = find(parent[x]);    // path compression
         return parent[x];
     }
-    bool unite(int a, int b) {
+    boolean unite(int a, int b) {
         a = find(a); b = find(b);
         if (a == b) return false;                           // already together
-        if (size[a] < size[b]) swap(a, b);                  // union by size: small under big
+        if (size[a] < size[b]) { int t = a; a = b; b = t; } // union by size: small under big
         parent[b] = a;
         size[a] += size[b];
         return true;
     }
-};
+}
 ```
 The two tricks, and why they matter:
 - **Path compression:** after `find` walks up to the root, every node on the way points straight at the root, so the next `find` is one step.
@@ -184,27 +187,32 @@ BFS finds the fewest **edges**. When edges have **different weights** (minutes, 
 
 ### Dijkstra
 Always expand the **closest unfinished node**. A min-heap (Week 5) gives you that node in O(log n).
-```cpp
-vector<long long> dist(n, LLONG_MAX);
-priority_queue<pair<long long,int>, vector<pair<long long,int>>, greater<>> pq;   // {distance, node}, smallest on top
+```java
+// adj.get(u) holds {v, w} pairs
+long[] dist = new long[n];
+Arrays.fill(dist, Long.MAX_VALUE);
+Queue<long[]> pq = new PriorityQueue<>((a, b) -> Long.compare(a[0], b[0]));   // {distance, node}, smallest on top
 dist[src] = 0;
-pq.push({0, src});
-while (!pq.empty()) {
-    auto [d, u] = pq.top(); pq.pop();
+pq.offer(new long[]{0, src});
+while (!pq.isEmpty()) {
+    long[] top = pq.poll();
+    long d = top[0];
+    int u = (int) top[1];
     if (d > dist[u]) continue;            // stale entry: u was already reached more cheaply
-    for (auto [v, w] : adj[u]) {
+    for (int[] e : adj.get(u)) {
+        int v = e[0], w = e[1];
         if (dist[u] + w < dist[v]) {
             dist[v] = dist[u] + w;
-            pq.push({dist[v], v});        // push a new entry; the old one becomes stale
+            pq.offer(new long[]{dist[v], v});   // push a new entry; the old one becomes stale
         }
     }
 }
 ```
-- **Why the stale check?** C++'s heap can't lower a key in place, so you push a second entry for the same node with a smaller distance. The older, larger one comes out later and must be skipped. Without the check it's still correct but can do much more work.
+- **Why the stale check?** `PriorityQueue` can't lower a key in place, so you push a second entry for the same node with a smaller distance. The older, larger one comes out later and must be skipped. Without the check it's still correct but can do much more work.
 - **Why it's correct:** when the smallest entry `u` comes off the heap, every other path to `u` would have to go through a node that's at least as far away, and with **non-negative weights** that path can only get longer. So `dist[u]` is final.
 - **Negative edges break it** for exactly that reason: a later negative edge could make a "finished" node cheaper. (Bellman-Ford handles negative edges, in O(V × E).)
 - **Complexity:** O((V + E) log V) time, O(V + E) space. n = 10⁴, E = 5×10⁴ → about 6×10⁴ × 14 ≈ 8×10⁵ steps.
-- **Overflow:** if a path can add up many big weights, use `long long` for distances.
+- **Overflow:** if a path can add up many big weights, use `long` for distances.
 
 ### The same skeleton, different "distance"
 Dijkstra works for any cost where going further never makes it cheaper:
@@ -245,5 +253,5 @@ Connect all points with the cheapest total edge length (no fixed start, no paths
 - Count pieces = outer loop over all nodes + one DFS per unvisited node.
 - Kahn's: in-degree 0 into the queue; `order.size() < n` → cycle.
 - DSU: path compression + union by size → nearly O(1).
-- Dijkstra: `{dist, node}` min-heap, skip stale entries, no negative weights, `long long` distances.
+- Dijkstra: `{dist, node}` min-heap, skip stale entries, no negative weights, `long` distances.
 - Complexity: O(V + E) for BFS/DFS/topo, O((V + E) log V) for Dijkstra, O(R × C) for grids.

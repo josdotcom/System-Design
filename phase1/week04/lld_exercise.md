@@ -1,6 +1,6 @@
 # LLD Exercise: Café Ordering System (Tue → Thu → Sat → Sun)
 
-Think of the ordering screen at a coffee chain like Third Wave or Blue Tokai. Code goes in `D:\sysDes\phase1\week04\cafe\`. Java.
+Think of the ordering screen at a coffee chain like Third Wave or Blue Tokai. Code goes in `phase1/week04/cafe/`. Java.
 
 Use the 4-step method from **Week 2** `lld_notes.md` §1: nouns → fields → verbs and owners → rules. If you haven't read it yet, read it before Part A.
 

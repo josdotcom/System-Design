@@ -38,14 +38,14 @@ Total: **about 1.5–2 minutes**. Longer than 2 minutes and the interviewer stop
 
 **Prompt:** "Tell me about a difficult bug or production issue you fixed."
 
-> **S:** "In my team we maintain a .NET backend that generates monthly invoices for business customers. One morning support reported that some customers had received their invoice twice."
+> **S:** "In my team we maintain a backend that generates monthly invoices for business customers. One morning support reported that some customers had received their invoice twice."
 > **T:** "I was asked to find the cause and stop it before the next billing run, which was three days later."
 > **A:** "First I checked the logs for the duplicated invoices and saw that each pair had been created about 30 seconds apart. That pointed to a retry. I found that the job calling our invoice API had a 30-second timeout, but on large customers the API took longer, so the caller retried while the first request was still running, and both finished. I had two options: raise the timeout, or make the endpoint safe to retry. A bigger timeout would only hide it, so I added an idempotency key: the caller sends one key per customer per month, and the API stores it with a unique constraint, so a retry returns the first invoice instead of creating a new one. I wrote a test that sends the same request twice in parallel, and I also added an alert on the API's p95 latency."
 > **R:** "The next billing run had zero duplicates, and support stopped getting those tickets. I also wrote a short note for the team on making POST endpoints retry-safe, and we used the same pattern on two other endpoints."
 
 About 1 minute 40 seconds out loud. Notice: one specific problem, every step is "I", one decision with a reason ("a bigger timeout would only hide it"), a result you can check, and something that spread to the team.
 
-**Use your real work.** You know your projects (APIs, Angular screens, SQL queries, production issues, AI-assisted coding at work). A small, true story told well beats a big story you can't answer follow-up questions about, and interviewers always ask follow-ups: "Why did you choose that?", "What would you do differently?", "How did you measure it?".
+**Use your real work.** You know your projects (APIs, dashboards, WebSocket streaming, database and cache work, production incidents). A small, true story told well beats a big story you can't answer follow-up questions about, and interviewers always ask follow-ups: "Why did you choose that?", "What would you do differently?", "How did you measure it?".
 
 ---
 
@@ -60,6 +60,16 @@ Write one story for each. You may reuse one project for two stories, but not the
 | 3 | "Tell me about a time you had a tight deadline, or took ownership of something nobody owned." | prioritising, cutting scope sensibly, raising risks early | a release, a client demo, an outage nobody was handling, flaky tests nobody fixed |
 | 4 | "Tell me about a mistake you made or something that failed." | honesty, ownership, what you changed afterwards | a bug you shipped, a wrong estimate, a misunderstanding of requirements |
 | 5 | "Tell me about a time you learned something new quickly, or the work you're proudest of." | learning speed, impact | a new framework/language in days, a feature that saved time or money |
+
+**Where your resume already has a story** (add the details yourself; no client names):
+
+| # | Starting point |
+|---|---|
+| 1 | The WebSocket failure with 35 MB payloads that broke logins, fixed with chunked streaming |
+| 2 | Not on the resume. Look at design choices you argued for: moving filtering to the backend, adding a cache, batching updates |
+| 3 | Leading the maintenance module: 10 dashboard modules, from requirements to production |
+| 4 | Not on the resume. Pick a real, moderate mistake from an incident, a hotfix or an estimate |
+| 5 | CouchDB batch processing from 15–17 minutes to under 20 seconds, or dashboards from 8–10 s to under 1 s |
 
 **Two traps for #2 (disagreement):** don't pick a story where you were simply right and the other person was foolish, and don't pick one with no resolution. The best ending: "we agreed on X because of the data", or "I disagreed, explained why, the lead chose Y, I committed to Y, and here's what happened".
 

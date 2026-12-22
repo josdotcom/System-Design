@@ -1,4 +1,4 @@
-# Week 5 (Jan 11–17): Heaps, Intervals, Greedy, Trie + CAP & Consistent Hashing + Machine Coding #1
+# Week 5 (Jan 25–31): Heaps, Intervals, Greedy, Trie + CAP & Consistent Hashing + Machine Coding #1
 
 **DSA:** Heaps and Top-K, two heaps, k-way merge, Intervals, Greedy, Trie
 **HLD:** CAP and PACELC, consistency models (strong → eventual, quorums), consistent hashing
@@ -11,10 +11,10 @@ Files: `dsa_notes.md` · `dsa_problems.md` · `hld_notes.md` · `lld_notes.md` �
 ## What's new this week
 
 - **The first timed round.** Saturday's Parking Lot is coded against a 90-minute timer, like a real Flipkart/Swiggy round. You design it on paper first this week (Tue, Thu); from Week 6 the design part is inside the 90 minutes too. `lld_notes.md` §1–§2 explain how to spend the 90 minutes.
-- **Concurrency.** "What if two gates park a car at the same moment?" is the follow-up in almost every round. `lld_notes.md` §4–§6 cover it with a C# ↔ Java table (you know `lock` and `ConcurrentDictionary` from work).
-- **A rule for every "what if X fails?" question** (`hld_notes.md` §6): **failure → impact (is it a single point of failure?) → fix → how**. You skipped naming the SPOF three times so far, so it's now a fixed 4-part answer.
+- **Concurrency.** "What if two gates park a car at the same moment?" is the follow-up in almost every round. `lld_notes.md` §4–§6 cover it with a Go ↔ Java table (`sync.Mutex`, goroutines and channels all have a Java match).
+- **A rule for every "what if X fails?" question** (`hld_notes.md` §6): **failure → impact (is it a single point of failure?) → fix → how**. Naming the SPOF is the part most people skip, so it's a fixed 4-part answer.
 - **Compile before you send.** Run `javac` + `java` yourself before saying "done". In a real round the interviewer runs it.
-- **Redos this week:** #560 Subarray Sum Equals K cold on **Wednesday** (your request; 3rd attempt, write the 3 map comments first). #567 Permutation in String cold on **Saturday**, then the `matches` counter follow-up you wanted to do in the redo.
+- **Redos this week:** #560 Subarray Sum Equals K cold on **Wednesday** (3rd time, after Weeks 1 and 2; write the 3 map comments first). #567 Permutation in String cold on **Saturday**, then the `matches` counter follow-up.
 - Same "Solved" rule: checklist steps 1–3 happen **without me asking**, or it's a Hint.
 
 ### Before-you-code checklist (unprompted, every problem)
@@ -23,47 +23,47 @@ Files: `dsa_notes.md` · `dsa_problems.md` · `hld_notes.md` · `lld_notes.md` �
 | 1 | Clarifying questions: **extremes + output** | "Can k be larger than n? Duplicates? Do touching intervals `[1,2]` and `[2,3]` overlap? Is the input already sorted?" |
 | 2 | Approach **and why it works** | "Min-heap of size k: the top is the weakest of my best k, so it's the one to drop." For greedy: **why the choice can't be wrong** (or try to break it first) |
 | 3 | Complexity **with the number** | n = 10⁵, k = 10: O(n log k) ≈ 10⁵ × 4 = 4×10⁵ steps; space O(k) |
-| 4 | Overflow | #973: x, y up to 10⁴ → x² + y² ≤ 2×10⁸, fits an `int`. If they went up to 10⁵ it would be 2×10¹⁰ → `long long` |
+| 4 | Overflow | #973: x, y up to 10⁴ → x² + y² ≤ 2×10⁸, fits an `int`. If they went up to 10⁵ it would be 2×10¹⁰ → `long` |
 | 5 | Code that follows your approach | if one input fails, find the cause. Don't add an `if` for that input |
 | 6 | Trace the smallest input | k = 1, k = n, one interval, intervals that touch, one-letter words |
 
 ---
 
-### Mon, Jan 11 (2h)
-- [ ] Read `dsa_notes.md` §1 Heaps and Top-K (15m). Push 3 numbers into a `priority_queue` and print the top, once with the default and once with `greater<int>`
+### Mon, Jan 25 (2h)
+- [ ] Read `dsa_notes.md` §1 Heaps and Top-K (15m). Push 3 numbers into a `PriorityQueue` and print the top, once with the default and once with `Collections.reverseOrder()`
 - [ ] DSA: #1046 Last Stone Weight, #703 Kth Largest Element in a Stream ⭐, #215 Kth Largest Element in an Array ⭐
 - [ ] HLD: `hld_notes.md` §1 Why this is hard, §2 CAP
 
-### Tue, Jan 12 (2h)
+### Tue, Jan 26 (2h)
 - [ ] DSA: #973 K Closest Points to Origin ⭐, #621 Task Scheduler
 - [ ] LLD: `lld_notes.md` §1 The machine-coding round, §2 The 90-minute plan, §3 Coding fast
 - [ ] LLD: `lld_exercise.md` **Part A** on paper (clarifying questions + classes + fields). Send it to me
 
-### Wed, Jan 13 (2h)
+### Wed, Jan 27 (2h)
 - [ ] DSA: #295 Find Median from Data Stream ⭐ (H)
 - [ ] **Redo #560 Subarray Sum Equals K cold** (20 min). First write 3 comments: what goes in the map, what I look up, what the map starts with and why
 - [ ] HLD: `hld_notes.md` §3 PACELC, §4 Consistency models + quorums
 
-### Thu, Jan 14 (2h)
+### Thu, Jan 28 (2h)
 - [ ] Read `dsa_notes.md` §2 Intervals (10m)
 - [ ] DSA: #56 Merge Intervals ⭐, #57 Insert Interval, #435 Non-overlapping Intervals
 - [ ] LLD: `lld_notes.md` §4 Threads, §5 Races and the tools that fix them, §6 Concurrency in an LLD round
 - [ ] LLD: right after §4–§6, Library review **Q4** (two members borrow the last copy at once) in `week02/library/review.md`
 - [ ] LLD: `lld_exercise.md` **Part B**: class diagram + method signatures + the 2 strategies + where the race is. Send it to me
 
-### Fri, Jan 15 (2h)
+### Fri, Jan 29 (2h)
 - [ ] Read `dsa_notes.md` §3 Greedy (15m)
 - [ ] DSA: #452 Minimum Number of Arrows to Burst Balloons, #55 Jump Game ⭐
 - [ ] HLD warm-up (10m): say **"quiz me on Week 2 HLD"** (load balancers, stateless services, 1 → 1M users: the HLD you've already done). Use the 4-part failure answer
 - [ ] HLD: `hld_notes.md` §5 Consistent hashing. Then answer the §6 practice questions out loud
 
-### Sat, Jan 16 (5h)
+### Sat, Jan 30 (5h)
 - [ ] **Redo #567 Permutation in String cold** (20 min), then the `matches` counter follow-up
 - [ ] Read `dsa_notes.md` §4 Trie (10m)
 - [ ] DSA block (2.5h): #45 Jump Game II, #134 Gas Station, #763 Partition Labels, #208 Implement Trie ⭐
 - [ ] LLD block (2.5h): `lld_exercise.md` **Part C**: code the Parking Lot **against a 90-minute timer**. Note what runs at 90 min, then finish. It must compile and print the expected demo output
 
-### Sun, Jan 17 (5h)
+### Sun, Jan 31 (5h)
 - [ ] DSA: #211 Design Add and Search Words, #23 Merge k Sorted Lists ⭐ (H)
 - [ ] Stretch, only if you have energy: #212 Word Search II (H)
 - [ ] LLD: `lld_exercise.md` **Part D** (thread-safety demo + bike overflow + weekend pricing, no edits to `ParkingLot`) + review questions
@@ -72,7 +72,7 @@ Files: `dsa_notes.md` · `dsa_problems.md` · `hld_notes.md` · `lld_notes.md` �
 - [ ] Tell Claude: **"Week 5 done, review my tracker"**
 
 ### Job search this week (~1.5h, any day)
-- [ ] **Resume:** it was due in Week 2 (Sat Dec 26). If you still haven't sent it to me, it's overdue: do it first, before anything else in this list
-- [ ] Update Naukri + LinkedIn (headline "Backend Engineer, Java / .NET", open to work, recruiters only). Refresh Naukri once a week
+- [ ] **Resume:** it was due in Week 2 (Sat Jan 9). If you still haven't sent it to me, it's overdue: do it first, before anything else in this list
+- [ ] Update Naukri + LinkedIn (headline "Backend Engineer, Java / Go / Node.js", open to work, recruiters only). Refresh Naukri once a week
 - [ ] Send 3–5 referral requests
 - [ ] Apply to **5 practice-tier companies**. Log any interview questions you get. (After this week you can honestly say "I've built a Parking Lot in a timed round", which is what these companies ask.)

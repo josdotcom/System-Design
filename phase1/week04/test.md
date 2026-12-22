@@ -4,12 +4,12 @@ Write your answers on paper or in a separate file. Then open the answer key and 
 
 ## Part A: DSA (8 marks)
 1. (2) This code is meant to check whether a tree is a valid BST. Draw a tree where it returns `true` but the tree is **not** a BST, and say what the fix is (no full code needed).
-```cpp
-bool isValidBST(TreeNode* root) {
-    if (!root) return true;
-    if (root->left && root->left->val >= root->val) return false;
-    if (root->right && root->right->val <= root->val) return false;
-    return isValidBST(root->left) && isValidBST(root->right);
+```java
+boolean isValidBST(TreeNode root) {
+    if (root == null) return true;
+    if (root.left != null && root.left.val >= root.val) return false;
+    if (root.right != null && root.right.val <= root.val) return false;
+    return isValidBST(root.left) && isValidBST(root.right);
 }
 ```
 2. (2) **Minimum Depth of Binary Tree (#111, not this week's problem):** the number of nodes on the shortest path from the root to a **leaf**. Someone writes `return 1 + min(minDepth(left), minDepth(right));` with `0` for null. Give an input where it's wrong and explain why. Would you use DFS or BFS, and why?
@@ -47,34 +47,34 @@ class Ticket {
      / \
     3   7
 ```
-Every parent–child pair passes, but 3 is in 5's right subtree and is smaller than 5. Fix: pass an allowed range `(low, high)` down: going left sets `high = node->val`, going right sets `low = node->val`; use `long long` or `nullptr` bounds so `INT_MIN`/`INT_MAX` values work. (An inorder traversal checking "strictly increasing" is also full marks.) (1 mark: counterexample, 1 mark: fix.)
+Every parent–child pair passes, but 3 is in 5's right subtree and is smaller than 5. Fix: pass an allowed range `(low, high)` down: going left sets `high = node.val`, going right sets `low = node.val`; use `long` or `null` bounds so `Integer.MIN_VALUE`/`Integer.MAX_VALUE` values work. (An inorder traversal checking "strictly increasing" is also full marks.) (1 mark: counterexample, 1 mark: fix.)
 
 **2.** Input: root `1` with only a right child `2`. Correct answer: 2 (the only leaf is 2). The code gives `1 + min(0, 1) = 1`, because a **null child is not a leaf**; the path "stops" at a missing child, which isn't a real path. Fix: if one child is null, return `1 + minDepth(the other child)`. BFS is the better choice: it goes level by level and can **stop at the first leaf it meets**, without visiting the deeper parts of the tree. (1 mark: input + why, 1 mark: BFS + early-stop reason.)
 
 **3.** The parent can only extend a path down **one** side of this node (a path can't split), so it needs the height = `1 + max(left, right)`. `left + right` is the longest path that **bends** at this node; that's a candidate answer, not something the parent can extend. If it returns `left + right`, the value the parent gets no longer means "how far down can I go from here". Trace it: a leaf returns 0 + 0 = 0, so its parent gets 0 + 0 = 0, and so on: every node returns 0 and the diameter comes out 0 for every tree. (Even with a different base case, a parent would be adding up a child's path that already bends, which isn't a path.)
 
 **4.**
-```cpp
-vector<int> largestValues(TreeNode* root) {
-    vector<int> result;
-    if (!root) return result;
-    queue<TreeNode*> q;
-    q.push(root);
-    while (!q.empty()) {
+```java
+List<Integer> largestValues(TreeNode root) {
+    List<Integer> result = new ArrayList<>();
+    if (root == null) return result;
+    Queue<TreeNode> q = new ArrayDeque<>();
+    q.offer(root);
+    while (!q.isEmpty()) {
         int size = q.size();
-        int best = q.front()->val;         // a real candidate, not INT_MIN (values can be INT_MIN)
+        int best = q.peek().val;           // a real candidate, not Integer.MIN_VALUE (values can be that small)
         for (int i = 0; i < size; i++) {
-            TreeNode* node = q.front(); q.pop();
-            best = max(best, node->val);
-            if (node->left)  q.push(node->left);
-            if (node->right) q.push(node->right);
+            TreeNode node = q.poll();
+            best = Math.max(best, node.val);
+            if (node.left != null)  q.offer(node.left);
+            if (node.right != null) q.offer(node.right);
         }
-        result.push_back(best);
+        result.add(best);
     }
     return result;
 }
 ```
-Time O(n), space O(w) with w = the widest level (up to n/2). (1 mark: correct, including the null root; 1 mark: complexity.) Starting `best` at `INT_MIN` is also correct here, since no value is smaller, but say why. A DFS passing `depth` down is also full marks.
+Time O(n), space O(w) with w = the widest level (up to n/2). (1 mark: correct, including the null root; 1 mark: complexity.) Starting `best` at `Integer.MIN_VALUE` is also correct here, since no value is smaller, but say why. A DFS passing `depth` down is also full marks.
 
 **5.** (a) Yes: the index is sorted by `user_id`, then `created_at`, so it's a short range scan that's already in order, with no sort step. (b) No: by itself `created_at` isn't the first column, so the index isn't sorted by it (left-prefix rule); this is a full scan unless there's a separate index on `created_at`. (1 mark each.)
 

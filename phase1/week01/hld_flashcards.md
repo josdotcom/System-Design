@@ -68,7 +68,7 @@ One extra replica took the DB from 3 nines to 6 nines. That's why you add replic
 Catch: the LB and app server are still single 99.9% boxes, so the whole request is still ≈ 99.8%.
 **The weakest single component in series sets the limit.**
 
-(Mistakes on Nov 11: added instead of multiplied → 199.9%; dropped a zero → 0.00001; forgot ×100 → 99.999999%.)
+(Common mistakes: added instead of multiplied → 199.9%; dropped a zero → 0.00001; forgot ×100 → 99.999999%.)
 </details>
 
 ---
@@ -105,7 +105,7 @@ Cost of (b): two DB copies must stay in sync, so say in one line "multi-region c
 
 10⁶ × 2 × 500 KB = 10⁹ KB = **1 TB/day** → 1 TB × 400 = **400 TB/year**.
 **Takeaway:** use the number to decide something: "400 TB/year → object storage (S3), not the DB, not one machine."
-(Nov 11 slip: 1000 × 400 written as 4,000,000. Write the zeros out once when unsure.)
+(Common slip: 1000 × 400 written as 4,000,000. Write the zeros out once when unsure.)
 </details>
 
 ---
@@ -136,7 +136,7 @@ which leaves only **3 min** for every real outage that month.
 
 ---
 
-## Mistakes to watch (from Nov 11)
+## Mistakes to watch
 - Mixing up **latency** with **bandwidth**.
 - Applying math to **uptime %** when you should work with **downtime %**.
 - Availability can never be above 100%. If you get 199.9%, you added when you should have multiplied.

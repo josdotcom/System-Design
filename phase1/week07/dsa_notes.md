@@ -30,23 +30,23 @@ flowchart TD
     F -->|take 3| M["[3]"]
     F -->|skip 3| N["[ ]"]
 ```
-The 8 leaves are the 8 subsets. Backtracking = a DFS over this tree, where you **build the path in one shared vector**, add a choice before going down, and **remove it when you come back up**. That last step is the "back" in backtracking.
+The 8 leaves are the 8 subsets. Backtracking = a DFS over this tree, where you **build the path in one shared list**, add a choice before going down, and **remove it when you come back up**. That last step is the "back" in backtracking.
 
 ### The template (learn this one by heart)
-```cpp
-vector<vector<int>> result;
-vector<int> path;                       // the choices made so far
+```java
+List<List<Integer>> result = new ArrayList<>();
+List<Integer> path = new ArrayList<>();        // the choices made so far
 
 void backtrack(/* where we are */) {
     if (/* the path is complete */) {
-        result.push_back(path);         // copy the path into the answer
+        result.add(new ArrayList<>(path));     // COPY the path into the answer
         return;
     }
     for (/* each choice available here */) {
         if (/* choice not allowed */) continue;    // pruning
-        path.push_back(choice);         // 1. choose
-        backtrack(/* next position */); // 2. explore
-        path.pop_back();                // 3. un-choose
+        path.add(choice);                      // 1. choose
+        backtrack(/* next position */);        // 2. explore
+        path.remove(path.size() - 1);          // 3. un-choose
     }
 }
 ```
@@ -60,38 +60,38 @@ Three steps, always in pairs: **choose → explore → un-choose**. Most backtra
 | **Permutations** | which **unused** number comes next (any position) | `path.size() == n` | #46 |
 
 **Subsets, take/skip version (#78):**
-```cpp
-void backtrack(int i, vector<int>& nums) {
-    if (i == nums.size()) { result.push_back(path); return; }
-    path.push_back(nums[i]);            // take nums[i]
+```java
+void backtrack(int i, int[] nums) {
+    if (i == nums.length) { result.add(new ArrayList<>(path)); return; }
+    path.add(nums[i]);                  // take nums[i]
     backtrack(i + 1, nums);
-    path.pop_back();                    // undo
+    path.remove(path.size() - 1);       // undo
     backtrack(i + 1, nums);             // skip nums[i]
 }
 ```
 
 **Subsets, "start index" version** (same answer, different tree, and the one #90 and #39 need):
-```cpp
-void backtrack(int start, vector<int>& nums) {
-    result.push_back(path);             // every node is a subset, not just the leaves
-    for (int i = start; i < nums.size(); i++) {
-        path.push_back(nums[i]);
+```java
+void backtrack(int start, int[] nums) {
+    result.add(new ArrayList<>(path));  // every node is a subset, not just the leaves
+    for (int i = start; i < nums.length; i++) {
+        path.add(nums[i]);
         backtrack(i + 1, nums);         // later numbers only → no [2,1] after [1,2]
-        path.pop_back();
+        path.remove(path.size() - 1);
     }
 }
 ```
 The `start` index is what stops you producing the same set twice in a different order: after choosing `nums[i]`, you only look **to the right** of i.
 
 **Permutations (#46):** order matters, so any unused number can come next. Keep a `used[]` array instead of a start index.
-```cpp
-void backtrack(vector<int>& nums, vector<bool>& used) {
-    if (path.size() == nums.size()) { result.push_back(path); return; }
-    for (int i = 0; i < nums.size(); i++) {
+```java
+void backtrack(int[] nums, boolean[] used) {
+    if (path.size() == nums.length) { result.add(new ArrayList<>(path)); return; }
+    for (int i = 0; i < nums.length; i++) {
         if (used[i]) continue;
-        used[i] = true;  path.push_back(nums[i]);
+        used[i] = true;  path.add(nums[i]);
         backtrack(nums, used);
-        path.pop_back(); used[i] = false;   // undo BOTH
+        path.remove(path.size() - 1); used[i] = false;   // undo BOTH
     }
 }
 ```
@@ -100,8 +100,8 @@ void backtrack(vector<int>& nums, vector<bool>& used) {
 `nums = [1, 2, 2]`. The "start index" version would produce `[1,2]` twice (once with the first 2, once with the second). Fix in two steps:
 1. **Sort**, so equal numbers sit next to each other.
 2. At one level of the tree (one run of the `for` loop), **use only the first copy** of each value:
-```cpp
-for (int i = start; i < nums.size(); i++) {
+```java
+for (int i = start; i < nums.length; i++) {
     if (i > start && nums[i] == nums[i - 1]) continue;   // same value already tried at THIS level
     ...
 }
@@ -113,14 +113,14 @@ Why `i > start` and not `i > 0`: the second 2 is allowed **deeper** in the tree 
 
 ### Grids (#79 Word Search)
 Same template on a grid: the "choice" is which neighbour to step to next, and the "path" is the cells you're standing on. **Mark** the cell when you step on it (so you don't reuse it in the same word) and **unmark** it when you step back:
-```cpp
-bool dfs(vector<vector<char>>& b, string& w, int r, int c, int k) {
-    if (k == w.size()) return true;                       // matched every letter
-    if (r < 0 || r >= b.size() || c < 0 || c >= b[0].size() || b[r][c] != w[k]) return false;
+```java
+boolean dfs(char[][] b, String w, int r, int c, int k) {
+    if (k == w.length()) return true;                     // matched every letter
+    if (r < 0 || r >= b.length || c < 0 || c >= b[0].length || b[r][c] != w.charAt(k)) return false;
     char saved = b[r][c];
     b[r][c] = '#';                                        // choose: mark as used
-    bool found = dfs(b, w, r+1, c, k+1) || dfs(b, w, r-1, c, k+1)
-              || dfs(b, w, r, c+1, k+1) || dfs(b, w, r, c-1, k+1);
+    boolean found = dfs(b, w, r+1, c, k+1) || dfs(b, w, r-1, c, k+1)
+                 || dfs(b, w, r, c+1, k+1) || dfs(b, w, r, c-1, k+1);
     b[r][c] = saved;                                      // un-choose: put the letter back
     return found;
 }
@@ -140,10 +140,11 @@ Numbers to say: n = 10 → 2¹⁰ = 1,024 subsets but 10! = 3,628,800 permutatio
 Space: the recursion depth (n) plus the path (n), **not counting the output**. Say "O(n) extra, plus the output".
 
 ### Common mistakes
-- Pushing `path` into the result and then changing it: in C++ `result.push_back(path)` **copies**, so it's fine. (In Java you need `new ArrayList<>(path)`. Remember this for LLD.)
+- **`result.add(path)` without a copy.** In Java this adds a *reference* to the one shared list. You keep changing that list, so at the end every entry in `result` is the same empty list. Always write `result.add(new ArrayList<>(path))`. This is the #1 backtracking bug in Java.
+- `path.remove(x)` with an `int` removes the element **at index x**, not the value x. To undo, always use `path.remove(path.size() - 1)`.
 - Forgetting to undo a second thing (`used[i]`, the grid letter).
 - Using `i > 0` instead of `i > start` when skipping duplicates.
-- Passing `path` by value (`vector<int> path` as a parameter): it works, but copies at every call. Use one shared vector with push/pop.
+- Making a new list for every call (`new ArrayList<>(path)` as an argument): it works, but copies at every call. Use one shared list with add/remove, and copy only when you save an answer.
 
 ---
 
@@ -169,9 +170,9 @@ flowchart TD
 `ways(3)` is computed twice, `ways(2)` three times. For n = 45 the plain recursion makes over a **billion** calls (it grows like 1.6ⁿ).
 
 **Step 2: memoize (top-down).** Same recursion, plus an array that remembers answers:
-```cpp
-vector<long long> memo(n + 1, -1);
-long long ways(int i) {
+```java
+long[] memo;                                 // memo = new long[n + 1]; Arrays.fill(memo, -1);
+long ways(int i) {
     if (i <= 1) return 1;
     if (memo[i] != -1) return memo[i];       // answered before
     return memo[i] = ways(i - 1) + ways(i - 2);
@@ -180,8 +181,8 @@ long long ways(int i) {
 Each `i` is computed once → O(n).
 
 **Step 3: tabulate (bottom-up).** Fill the array from small to big, no recursion:
-```cpp
-vector<long long> dp(n + 1);
+```java
+long[] dp = new long[n + 1];                 // n >= 1
 dp[0] = 1; dp[1] = 1;
 for (int i = 2; i <= n; i++) dp[i] = dp[i - 1] + dp[i - 2];
 return dp[n];
@@ -225,16 +226,17 @@ In §2 each step had 2 choices. Here each step loops over **many** choices.
 - **Transition:** the last coin used was some coin `c`: `dp[a] = min over c of dp[a - c] + 1` (only where `a - c >= 0` and `dp[a - c]` is reachable).
 - **Base:** `dp[0] = 0`. Everything else starts at "unreachable".
 - **Order:** a from 1 up to amount. **Answer:** `dp[amount]`, or −1 if it's unreachable.
-```cpp
-const int INF = amount + 1;                // more coins than could ever be needed
-vector<int> dp(amount + 1, INF);
+```java
+int INF = amount + 1;                      // more coins than could ever be needed
+int[] dp = new int[amount + 1];
+Arrays.fill(dp, INF);
 dp[0] = 0;
 for (int a = 1; a <= amount; a++)
     for (int c : coins)
-        if (c <= a) dp[a] = min(dp[a], dp[a - c] + 1);
+        if (c <= a) dp[a] = Math.min(dp[a], dp[a - c] + 1);
 return dp[amount] > amount ? -1 : dp[amount];
 ```
-Why `amount + 1` and not `INT_MAX`: `INT_MAX + 1` **overflows** to a negative number and wins every `min`. Checklist step 4 in action.
+Why `amount + 1` and not `Integer.MAX_VALUE`: `Integer.MAX_VALUE + 1` **overflows** to a negative number and wins every `min`. Checklist step 4 in action.
 Why greedy fails: coins `[1, 3, 4]`, amount 6. Greedy takes 4 + 1 + 1 = 3 coins; the best is 3 + 3 = 2.
 Complexity: O(amount × coins) time, O(amount) space. amount = 10⁴, 12 coins → 1.2×10⁵ steps.
 
@@ -256,9 +258,9 @@ A **subsequence** keeps the order but can skip elements: in `[10, 9, 2, 5, 3, 7,
 ### #139 Word Break
 "Can the string be cut into dictionary words?"
 - **State:** `dp[i]` = true if the first `i` letters (`s[0..i-1]`) can be split into words.
-- **Transition:** `dp[i]` is true if there's some `j < i` with `dp[j]` true **and** `s.substr(j, i - j)` in the dictionary.
+- **Transition:** `dp[i]` is true if there's some `j < i` with `dp[j]` true **and** `s.substring(j, i)` in the dictionary (Java's second argument is the **end index**, exclusive, not a length).
 - **Base:** `dp[0] = true` (the empty prefix splits trivially). **Answer:** `dp[n]`.
-- Put the words in an `unordered_set`. Complexity: O(n²) pairs × O(n) per substring ≈ O(n³); n = 300 → 2.7×10⁷, fine. Better: only try `i - j` up to the longest word's length.
+- Put the words in a `HashSet`. Complexity: O(n²) pairs × O(n) per substring ≈ O(n³); n = 300 → 2.7×10⁷, fine. Better: only try `i - j` up to the longest word's length.
 
 Note the shift: `dp` has n + 1 entries, and `dp[i]` is about the first i letters. That "size n + 1, with an empty-prefix base case" pattern comes back every time the input is a string. It's also next week's 2-D DP on two strings.
 
@@ -290,5 +292,5 @@ It's #70 with conditions: the last step used either **one digit** (allowed if it
 - DP = recursion + "never answer the same question twice". Memo (top-down) or table (bottom-up).
 - Before DP code: **state in one sentence → transition → base case → order → answer**.
 - Strings: `dp` of size n + 1, `dp[i]` = about the first i characters, `dp[0]` = the empty prefix.
-- "Unreachable" = a big value you can add 1 to safely (`amount + 1`), not `INT_MAX`.
+- "Unreachable" = a big value you can add 1 to safely (`amount + 1`), not `Integer.MAX_VALUE`.
 - LIS: `dp[i]` = best **ending at i**; the answer is the max over all i.

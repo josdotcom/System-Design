@@ -1,6 +1,6 @@
-# Week 1 LLD Notes: C# → Java Bridge + OOP
+# Week 1 LLD Notes: Go / JavaScript → Java Bridge + OOP
 
-You already know C#. Java is ~80% the same, and the other 20% is where interview bugs come from.
+You've built backends in Go and Node.js and used Java a little. The ideas carry over. The differences below are where interview bugs come from.
 
 ---
 
@@ -8,32 +8,34 @@ You already know C#. Java is ~80% the same, and the other 20% is where interview
 - **JDK 21 or 25** (both LTS). Check with `java -version`.
 - **IntelliJ IDEA Community**: New Project → Java → no build system is fine for now (Maven comes in Phase 2 with Spring Boot).
 - Run a single file without a project: `java Main.java` (works since JDK 11).
-- Machine coding rounds usually let you use your own IDE. Get fast with IntelliJ shortcuts: `Alt+Enter` (quick fix), `Ctrl+Alt+L` (format), `Alt+Insert` (generate constructor/getters), `Shift+F10` (run).
+- Machine coding rounds usually let you use your own IDE. Get fast with IntelliJ shortcuts (Mac): `⌥ Enter` (quick fix), `⌘ ⌥ L` (format), `⌘ N` (generate constructor/getters), `⌃ R` (run).
 
-## 2. C# → Java: the differences that bite
+## 2. Go / JavaScript → Java: the differences that bite
 
-| C# | Java | ⚠️ Trap |
+| Go / JavaScript | Java | ⚠️ Trap |
 |---|---|---|
-| `namespace X` | `package x;` (lowercase, must match the folder) | one **public** class per file, and the file name must match it |
-| `string` | `String` | **`==` compares references!** Always use `a.equals(b)` |
-| Properties `{ get; set; }` | private field + `getX()`/`setX()`, or a **`record`** for immutable data | IntelliJ `Alt+Insert` generates them |
-| `List<T>` / `Dictionary<K,V>` / `HashSet<T>` | `List<T> l = new ArrayList<>()` / `Map<K,V> m = new HashMap<>()` / `Set<T> s = new HashSet<>()` | declare with the **interface** type, create with the implementation |
-| `int` in generics just works | generics need wrapper types: `List<Integer>` | `Integer a = 1000, b = 1000; a == b` is **false**, but with `127` it's **true**: autoboxing calls `Integer.valueOf()`, which returns a *cached* object for -128..127 and a new object outside that range. Never use `==` on wrappers. Use `.equals` |
-| `virtual` / `override` | every non-final method is virtual. Mark overrides with `@Override` | `final` method = C# non-virtual / `sealed` |
-| `sealed class` | `final class` (or `sealed ... permits` in Java 17+) | |
-| `const` / `readonly` | `static final` / `final` | |
-| LINQ | Streams: `list.stream().filter(...).map(...).toList()` | `.toList()` is Java 16+. Older code uses `collect(Collectors.toList())` |
-| `Func<T,R>` / `Action<T>` / delegates | `Function<T,R>`, `Consumer<T>`, `Supplier<T>`, `Predicate<T>`, or your own `@FunctionalInterface` | lambdas look the same: `x -> x * 2` |
-| `async/await`, `Task` | `CompletableFuture`, `ExecutorService`, **virtual threads** (Java 21) | concurrency comes in Week 5 |
-| `lock (obj)` | `synchronized (obj)` or `ReentrantLock` | |
-| `T?` nullable | `Optional<T>` for return values | don't use Optional for fields or parameters |
-| exceptions are unchecked | **checked exceptions** must be declared (`throws IOException`) or caught | prefer custom unchecked ones: `extends RuntimeException` |
-| `enum` = named ints | `enum` = full classes (fields, constructors, methods) | very useful in LLD (e.g. `VehicleType` with a rate) |
-| `struct` | none. Use classes/records | |
-| `var` | `var` (local variables only) | |
+| Go `package`, JS module | `package x;` (lowercase, must match the folder) | one **public** class per file, and the file name must match it |
+| `==` (Go) / `===` (JS) compares string **values** | `a.equals(b)` | **`==` compares references!** It sometimes looks right because literals are shared |
+| Go struct, JS object | class with private fields + `getX()`/`setX()`, or a **`record`** for immutable data | IntelliJ `⌘ N` generates them |
+| Go: Capitalized = exported | `public` / `private` / `protected` | no keyword means **package-private**, not public. Write `private` on fields yourself |
+| slice / array, map, JS `Set` | `List<T> l = new ArrayList<>()` / `Map<K,V> m = new HashMap<>()` / `Set<T> s = new HashSet<>()` | declare with the **interface** type, create with the implementation |
+| Go: a missing map key gives the zero value | `map.get(k)` gives **`null`** | `int n = map.get(k)` throws `NullPointerException`. Use `getOrDefault(k, 0)` or `merge` |
+| `[]int`, `map[string]int` | generics need wrapper types: `List<Integer>` | `Integer a = 1000, b = 1000; a == b` is **false**, but with `127` it's **true**: autoboxing calls `Integer.valueOf()`, which returns a *cached* object for -128..127 and (by default) a new object outside that range. Never use `==` on wrappers. Use `.equals` |
+| Go interfaces are satisfied automatically | `class Car implements Vehicle` | you must declare it, or it won't compile where a `Vehicle` is expected |
+| Go embedding, JS `extends` | `extends` (one parent only) | every non-final instance method can be overridden. Mark overrides with `@Override`; a `final` class or method can't be extended/overridden |
+| `const` | `static final` / `final` | like JS `const`, `final` fixes the **reference**: a `final List` can still be added to |
+| JS `filter` / `map`, Go `for` loops | Streams: `list.stream().filter(...).map(...).toList()` | `.toList()` is Java 16+ and unmodifiable. Older code uses `collect(Collectors.toList())` |
+| functions as values, `x => x * 2` | `Function<T,R>`, `Consumer<T>`, `Supplier<T>`, `Predicate<T>`, or your own `@FunctionalInterface` | the arrow is `->`: `x -> x * 2`. Captured local variables must never be reassigned |
+| goroutines, `async`/`await` | `ExecutorService`, `CompletableFuture`, **virtual threads** (Java 21) | concurrency comes in Week 5 |
+| Go `sync.Mutex` | `synchronized (obj)` or `ReentrantLock` | Java's locks are reentrant (the same thread can take one twice); Go's isn't |
+| Go `nil`, JS `null` / `undefined` | `null`, or `Optional<T>` for return values | don't use Optional for fields or parameters |
+| Go `if err != nil`, JS `throw` | exceptions. **Checked** ones must be declared (`throws IOException`) or caught | prefer custom unchecked ones: `extends RuntimeException` |
+| Go `defer file.Close()` | `try (var in = ...) { }` (try-with-resources) or `finally` | runs at the end of the **block**, not the function |
+| Go `iota`, TS enums / string unions | `enum` = full classes (fields, constructors, methods) | very useful in LLD (e.g. `VehicleType` with a rate) |
+| `:=`, `let` | `var` (local variables only) | the type is still fixed at compile time |
 
 ```java
-// Records: Java's answer to a C# record / DTO. Immutable; equals/hashCode/toString are free.
+// Records: Java's short form for a data class (DTO). Immutable; equals/hashCode/toString are free.
 public record Book(String isbn, String title, String author) {}
 
 // Enum with behavior

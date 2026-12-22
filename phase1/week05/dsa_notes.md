@@ -7,27 +7,31 @@
 ### What a heap gives you
 A heap is a tree stored in an array that keeps **the smallest (or largest) element on top**. It does **not** keep everything sorted. That's why it's cheaper than sorting.
 
-| Operation | Cost | C++ |
+| Operation | Cost | Java (`PriorityQueue`) |
 |---|---|---|
-| look at the top | O(1) | `pq.top()` |
-| insert | O(log n) | `pq.push(x)` |
-| remove the top | O(log n) | `pq.pop()` (returns nothing! read `top()` first) |
-| build from n items at once | **O(n)** | `priority_queue<int> pq(v.begin(), v.end());` |
-| find or remove an arbitrary element | O(n) | not supported. Need that? Use `set` / `multiset` |
+| look at the top | O(1) | `pq.peek()` (`null` if empty) |
+| insert | O(log n) | `pq.offer(x)` |
+| remove the top | O(log n) | `pq.poll()` (returns it; `null` if empty) |
+| build from n items at once | **O(n)** | `new PriorityQueue<>(list)` |
+| remove an arbitrary element | O(n) | `pq.remove(x)` works but scans everything. Need it often? Use a `TreeMap` (value → count) |
 
-### C++ syntax (the part people get wrong)
-```cpp
-priority_queue<int> maxHeap;                               // default: LARGEST on top
-priority_queue<int, vector<int>, greater<int>> minHeap;    // smallest on top
+### Java syntax (the part people get wrong)
+```java
+Queue<Integer> minHeap = new PriorityQueue<>();                             // default: SMALLEST on top
+Queue<Integer> maxHeap = new PriorityQueue<>(Collections.reverseOrder());   // largest on top
 
-// pairs compare by .first, then .second
-priority_queue<pair<int,int>> pq;                          // largest first on top
+// arrays have no natural order: you must pass a comparator
+Queue<int[]> bySecond = new PriorityQueue<>((a, b) -> Integer.compare(a[1], b[1]));   // smallest [1] on top
 
-// custom order with a lambda: the comparator answers "does a go BELOW b?"
-auto cmp = [](const pair<int,int>& a, const pair<int,int>& b) { return a.second > b.second; };
-priority_queue<pair<int,int>, vector<pair<int,int>>, decltype(cmp)> pq2(cmp);   // smallest .second on top
+// two keys: smallest distance first, ties by smaller id
+record Item(int dist, int id) {}
+Queue<Item> pq = new PriorityQueue<>(Comparator.comparingInt(Item::dist).thenComparingInt(Item::id));
 ```
-The comparator is backwards compared to `sort`: `sort` with `a < b` gives ascending order, but `priority_queue` with `a < b` puts the **largest** on top. If you're unsure, push 3 numbers and print the top. That takes 30 seconds and saves 10 minutes.
+**Java's `PriorityQueue` is a min-heap by default** (C++ is the opposite, so be careful with C++ solutions you read online). The comparator works the same way as in `sort`: whatever would come **first** in sorted order is on top. If you're unsure, push 3 numbers and print the top. That takes 30 seconds and saves 10 minutes.
+
+Two traps:
+- `(a, b) -> a[1] - b[1]` can **overflow** when values are large or negative. Write `Integer.compare(a[1], b[1])`. (#452 has a test case for exactly this.)
+- Printing a `PriorityQueue` or looping over it does **not** give sorted order. Only repeated `poll()` does.
 
 ### The Top-K trick: keep only k items
 "Find the k largest out of n" (n = 10⁶, k = 10):
@@ -40,20 +44,20 @@ The comparator is backwards compared to `sort`: `sort` with `a < b` gives ascend
 
 Why a **min**-heap to find the **largest**? The heap holds your current best k. The top is the *weakest* of them, the one to throw out when something better arrives:
 
-```cpp
-priority_queue<int, vector<int>, greater<int>> heap;  // the k largest seen so far
+```java
+Queue<Integer> heap = new PriorityQueue<>();          // min-heap: the k largest seen so far
 for (int x : nums) {
-    heap.push(x);
-    if (heap.size() > k) heap.pop();                  // drop the smallest of the k+1
+    heap.offer(x);
+    if (heap.size() > k) heap.poll();                 // drop the smallest of the k+1
 }
-// heap.top() is now the kth largest
+// heap.peek() is now the kth largest
 ```
 Rule: **to keep the k largest, use a min-heap; to keep the k smallest (closest), use a max-heap.** The top is always "the one I'd kick out next".
 
 It also works on a **stream** (numbers keep arriving, you can't store them all), which is exactly why interviewers like it.
 
 ### Heap of "the current head of each list" (k-way merge)
-You have k sorted lists and want one sorted output. At any moment, the next output is the smallest of the **k current heads**. Put the heads in a min-heap. Pop the smallest, output it, push the next element from **the same list**. Each pop/push is O(log k), so n total elements cost O(n log k). Store enough in the heap to know which list an element came from (a pointer, or `{value, listIndex, indexInList}`).
+You have k sorted lists and want one sorted output. At any moment, the next output is the smallest of the **k current heads**. Put the heads in a min-heap. Pop the smallest, output it, push the next element from **the same list**. Each pop/push is O(log k), so n total elements cost O(n log k). Store enough in the heap to know which list an element came from (the node itself, or an `int[]{value, listIndex, indexInList}`).
 
 ### Two heaps: the running median
 Keep the numbers split into a **low half** and a **high half**:
@@ -147,11 +151,11 @@ graph TD
 ```
 Words: `cat`, `car`, `cats`, `dog`. ✔ = a word ends here (`isEnd`). `ca` is a prefix but not a word, so `a` has no ✔.
 
-```cpp
-struct TrieNode {
-    TrieNode* child[26] = {};   // = {} sets all 26 to nullptr
-    bool isEnd = false;
-};
+```java
+class TrieNode {
+    TrieNode[] child = new TrieNode[26];   // all 26 start as null
+    boolean isEnd = false;
+}
 ```
 
 | Operation | Cost | Compare: hash set of words |
@@ -164,8 +168,8 @@ struct TrieNode {
 So a trie is the answer when the question is about **prefixes**: autocomplete, "starts with", search-as-you-type, wildcards (`.` = any letter), and searching many words in one grid at once.
 
 ### Things to say in an interview
-- **Space:** up to 26 pointers per node × total characters. `child[26]` is fast but wasteful when sparse. Alternative: `unordered_map<char, TrieNode*>` (less memory, slower, and works for any alphabet).
-- **Memory cleanup:** `new` without `delete` leaks. On LeetCode it doesn't matter; mention it, and mention a destructor or `unique_ptr`.
+- **Space:** up to 26 references per node × total characters. `child[26]` is fast but wasteful when sparse. Alternative: `Map<Character, TrieNode>` (less memory, slower, and works for any alphabet).
+- **Memory:** the garbage collector frees the trie when nothing points to the root. If asked for `delete(word)`, clear `isEnd`, then remove nodes that have no children on the way back up.
 - **`isEnd` vs "has children":** `search("ca")` must return false even though the path exists. That's the whole reason `isEnd` exists.
 - Wildcard search (`.`): when you hit a `.`, you must try **all** existing children (a DFS), so the worst case is no longer O(L).
 

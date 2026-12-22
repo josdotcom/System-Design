@@ -1,6 +1,6 @@
 # Midterm Paper 1: DSA-1 (45 minutes, 2 mediums, spoken)
 
-> ## ⛔ STOP: open this only on **Mon, Mar 22**, when the timer starts.
+> ## ⛔ STOP: open this only on **Mon, Mar 8**, when the timer starts.
 > Better: tell Claude **"start midterm paper 1"** and I'll give you the problems one at a time and play the interviewer.
 
 &nbsp;
@@ -15,7 +15,7 @@
 
 ## Rules
 - **45 minutes for both problems.** Aim for ~20 minutes each, plus a few minutes of slack.
-- **C++.** Write real code, not pseudocode.
+- **Java.** Write real code, not pseudocode.
 - **Explain out loud** (to me in chat, or record yourself / talk to the wall if you sit it alone). For each problem, in this order and **without being asked**:
   1. clarifying questions: extremes + what to return,
   2. approach **and why it works**,
@@ -39,8 +39,8 @@ Example 2: trips = [[2,1,5],[3,3,7]], capacity = 5  → true
 ```
 Constraints: `1 <= trips.length <= 1000`, `1 <= numPassengers <= 100`, `0 <= from < to <= 1000`, `1 <= capacity <= 10^5`.
 
-```cpp
-bool carPooling(vector<vector<int>>& trips, int capacity);
+```java
+boolean carPooling(int[][] trips, int capacity)
 ```
 
 ---
@@ -64,8 +64,8 @@ Example 2: grid = [[1,0,0],
 ```
 Constraints: `1 <= n <= 100`, `grid[i][j]` is `0` or `1`.
 
-```cpp
-int maxDistance(vector<vector<int>>& grid);
+```java
+int maxDistance(int[][] grid)
 ```
 
 ---
@@ -103,10 +103,10 @@ If you needed a hint from me, take off 1 mark for each hint (that's the 🟡 rul
 
 **Complexity:** O(T + K) time, with T = 1000 trips and K = 1001 kilometres → about 2×10³ steps. O(K) space. Overflow: at most 1000 × 100 = 10⁵ people, `int` is fine.
 
-```cpp
-bool carPooling(vector<vector<int>>& trips, int capacity) {
-    vector<int> change(1001, 0);            // kilometres 0..1000
-    for (auto& t : trips) {
+```java
+boolean carPooling(int[][] trips, int capacity) {
+    int[] change = new int[1001];           // kilometres 0..1000
+    for (int[] t : trips) {
         change[t[1]] += t[0];               // they get in at 'from'
         change[t[2]] -= t[0];               // and out at 'to'
     }
@@ -124,7 +124,7 @@ Trace example 1: change[1] = +2, change[3] = +3, change[5] = −2, change[7] = �
 
 **Common mistakes:** subtracting at `to + 1` (counts people who already left); sorting events with pick-ups first at equal kilometres; a heap version that pops with `<` instead of `<=`.
 
-**Interviewer follow-up:** "Kilometres go up to 10⁹." → the array is too big; use the sorted-events sweep or a `map<int,int>` of changes, O(T log T).
+**Interviewer follow-up:** "Kilometres go up to 10⁹." → the array is too big; use the sorted-events sweep or a `TreeMap<Integer, Integer>` of changes, O(T log T).
 
 **Backup (if you've seen #1094):** #1109 Corporate Flight Bookings (Medium). Same difference-array idea: `bookings[i] = [first, last, seats]`, return the seats booked on each of the `n` flights. Add at `first`, subtract at `last + 1` (here `last` is included), prefix-sum. Example: `[[1,2,10],[2,3,20],[2,5,25]], n = 5` → `[10,55,45,25,25]`.
 
@@ -142,27 +142,29 @@ Trace example 1: change[1] = +2, change[3] = +3, change[5] = −2, change[7] = �
 
 **Complexity:** O(n²) time and space: 10⁴ cells, each pushed once, 4 neighbours → about 4×10⁴ steps.
 
-```cpp
-int maxDistance(vector<vector<int>>& grid) {
-    int n = grid.size();
-    vector<vector<int>> dist(n, vector<int>(n, -1));
-    queue<pair<int,int>> q;
+```java
+int maxDistance(int[][] grid) {
+    int n = grid.length;
+    int[][] dist = new int[n][n];
+    for (int[] row : dist) Arrays.fill(row, -1);
+    Queue<int[]> q = new ArrayDeque<>();
     for (int r = 0; r < n; r++)
         for (int c = 0; c < n; c++)
-            if (grid[r][c] == 1) { dist[r][c] = 0; q.push({r, c}); }
-    if (q.empty() || (int)q.size() == n * n) return -1;   // no land, or no water
+            if (grid[r][c] == 1) { dist[r][c] = 0; q.offer(new int[]{r, c}); }
+    if (q.isEmpty() || q.size() == n * n) return -1;      // no land, or no water
 
-    int dr[4] = {-1, 1, 0, 0}, dc[4] = {0, 0, -1, 1};
+    int[] dr = {-1, 1, 0, 0}, dc = {0, 0, -1, 1};
     int best = 0;
-    while (!q.empty()) {
-        auto [r, c] = q.front(); q.pop();
+    while (!q.isEmpty()) {
+        int[] cell = q.poll();
+        int r = cell[0], c = cell[1];
         for (int k = 0; k < 4; k++) {
             int nr = r + dr[k], nc = c + dc[k];
             if (nr < 0 || nr >= n || nc < 0 || nc >= n) continue;
             if (dist[nr][nc] != -1) continue;             // already reached, by a closer land
             dist[nr][nc] = dist[r][c] + 1;                // mark when you PUSH
-            best = max(best, dist[nr][nc]);
-            q.push({nr, nc});
+            best = Math.max(best, dist[nr][nc]);
+            q.offer(new int[]{nr, nc});
         }
     }
     return best;

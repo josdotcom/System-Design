@@ -35,7 +35,7 @@ Steps: ① DNS → ② TCP handshake → ③ TLS handshake → ④ HTTP request 
 | **Stateless server** | Keeps no user session in memory, so you can add or remove servers freely. Session lives in a cookie/JWT or Redis. |
 | **WebSocket** | A long-lived two-way connection, used for chat and live updates. (More in Week 8.) |
 
-**Your .NET experience fits right in:** your ASP.NET Core API is the "App server" box. IIS/Kestrel behind Azure App Gateway or nginx is the "LB" box. EF Core → SQL Server is the "Database" box. Use these real examples in interviews.
+**Your own experience fits right in:** your Go or Node.js API is the "App server" box. Nginx or an AWS load balancer in front of it is the "LB" box. PostgreSQL or CouchDB is the "Database" box, and Valkey/Redis is the cache between them. Use these real examples in interviews.
 
 **Exercise:** close this file and draw the diagram from memory. Then write what changes if the user is in India and the servers are in the US. (Answer: latency jumps, so add a CDN and maybe a regional deployment.)
 

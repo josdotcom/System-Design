@@ -31,11 +31,11 @@ void notify(String type, String msg) {
 1. Sorting keys: O(n · k log k) time, O(n·k) space (k = max word length). A count-array key (26 counts, e.g. `"1#0#2#..."`) gives O(n·k).
 2. A sliding window assumes that growing the window increases the sum and shrinking it decreases the sum. With negative numbers that isn't true, so you can't decide which pointer to move. Use **prefix sum + hash map** of counts (`seen[cur-k]`).
 3. (a) The outer loop: `if (i > 0 && a[i] == a[i-1]) continue;` (b) After finding a triplet: advance `l` while `a[l] == a[l-1]` (and/or move `r` down past duplicates).
-4. ```cpp
-   int removeDuplicates(vector<int>& a) {
-       if (a.empty()) return 0;
+4. ```java
+   int removeDuplicates(int[] a) {
+       if (a.length == 0) return 0;
        int w = 1;
-       for (int r = 1; r < (int)a.size(); r++)
+       for (int r = 1; r < a.length; r++)
            if (a[r] != a[w-1]) a[w++] = a[r];
        return w;
    }

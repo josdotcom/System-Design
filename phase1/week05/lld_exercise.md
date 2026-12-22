@@ -2,7 +2,7 @@
 
 The most-asked machine-coding problem in India. This week you design it on paper first (Tue, Thu), then code it **against a 90-minute timer** (Sat), then make it thread-safe and extend it (Sun). From Week 6 the design part goes inside the 90 minutes too.
 
-Code goes in `D:\sysDes\phase1\week05\parkinglot\`. Java. Read `lld_notes.md` §1–§3 before Part A.
+Code goes in `phase1/week05/parkinglot/`. Java. Read `lld_notes.md` §1–§3 before Part A.
 
 ## Requirements
 1. **Layout.** The lot has several **floors** (numbered from 0). Each floor has numbered **spots**, and each spot has a size: `SMALL`, `MEDIUM` or `LARGE`. The layout is given when the lot is created (it doesn't change while running).

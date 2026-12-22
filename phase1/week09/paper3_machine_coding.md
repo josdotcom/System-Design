@@ -1,6 +1,6 @@
 # Midterm Paper 3: Machine Coding (90 minutes, Java)
 
-> ## ⛔ STOP: open this only on **Sat, Mar 27**, when the 90-minute timer starts.
+> ## ⛔ STOP: open this only on **Sat, Mar 13**, when the 90-minute timer starts.
 > Or tell Claude **"start midterm paper 3"**: I'll paste the requirements and answer your clarifying questions like an interviewer.
 
 &nbsp;

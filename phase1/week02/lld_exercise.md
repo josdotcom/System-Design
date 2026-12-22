@@ -1,6 +1,6 @@
 # LLD Exercise: Finish the Library Management System (Tue → Thu → Sat)
 
-Same requirements as Week 1 (`phase1/week01/lld_exercise.md`), finished in 3 parts. Code goes in `D:\sysDes\phase1\week02\library\`. Java.
+Same requirements as Week 1 (`phase1/week01/lld_exercise.md`), finished in 3 parts. Code goes in `phase1/week02/library/`. Java.
 
 ## Requirements (unchanged)
 1. Add books. A book (ISBN, title, author) can have **multiple copies**, each with its own copy id.
@@ -16,9 +16,9 @@ Required: custom exceptions `BookNotAvailableException` and `BorrowLimitExceeded
 
 ---
 
-## Where you stopped (Sun, Nov 15)
+## Starting point from Week 1
 
-You finished Step 1 (classes) and most of Step 2 (fields):
+Step 1 (classes) and most of Step 2 (fields). If your Week 1 design looks different, compare the two before you go on:
 
 ```
 Book:        isbn (String), title (String), author (String)

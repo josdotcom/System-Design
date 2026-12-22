@@ -1,6 +1,6 @@
 # Midterm Paper 2: DSA-2 (60 minutes, 1 medium + 1 medium-hard)
 
-> ## ⛔ STOP: open this only on **Wed, Mar 24**, when the timer starts.
+> ## ⛔ STOP: open this only on **Wed, Mar 10**, when the timer starts.
 > Better: tell Claude **"start midterm paper 2"**.
 
 &nbsp;
@@ -15,7 +15,7 @@
 
 ## Rules
 - **60 minutes for both.** Suggested: ~25 minutes on Problem 1, ~35 on Problem 2. You may do them in any order.
-- **C++.** Same before-you-code checklist as every week: questions → approach + why → complexity with the number → code → trace.
+- **Java.** Same before-you-code checklist as every week: questions → approach + why → complexity with the number → code → trace.
 - You can sit this one alone. Write your answers (questions, approach, complexity, code) in a file, then self-grade with the key. If you do it with me, I'll be the interviewer.
 - At 60 minutes, stop. Note where you got to.
 
@@ -40,8 +40,8 @@ Example 3: words = ["abcd","dbqca"]                            → 1
 ```
 Constraints: `1 <= words.length <= 1000`, `1 <= words[i].length <= 16`, only lowercase letters.
 
-```cpp
-int longestStrChain(vector<string>& words);
+```java
+int longestStrChain(String[] words)
 ```
 
 ---
@@ -68,8 +68,8 @@ Example 3: grid = [[1,1,1,1,1],
 ```
 Constraints: `2 <= n <= 100`, `grid[i][j]` is `0` or `1`, there are exactly two islands.
 
-```cpp
-int shortestBridge(vector<vector<int>>& grid);
+```java
+int shortestBridge(int[][] grid)
 ```
 
 ---
@@ -109,21 +109,19 @@ int shortestBridge(vector<vector<int>>& grid);
 
 **Complexity:** N = 1000 words, L = 16. Sort O(N log N); each word makes L deletions, each builds a string of length L and hashes it: O(N · L²) ≈ 1000 × 256 = 2.6×10⁵. Space O(N · L) for the map.
 
-```cpp
-int longestStrChain(vector<string>& words) {
-    sort(words.begin(), words.end(),
-         [](const string& a, const string& b) { return a.size() < b.size(); });
-    unordered_map<string, int> dp;           // word -> longest chain ending at it
+```java
+int longestStrChain(String[] words) {
+    Arrays.sort(words, Comparator.comparingInt(String::length));
+    Map<String, Integer> dp = new HashMap<>();   // word -> longest chain ending at it
     int best = 1;
-    for (const string& w : words) {
+    for (String w : words) {
         int cur = 1;
-        for (int i = 0; i < (int)w.size(); i++) {
-            string prev = w.substr(0, i) + w.substr(i + 1);   // delete letter i
-            auto it = dp.find(prev);
-            if (it != dp.end()) cur = max(cur, it->second + 1);
+        for (int i = 0; i < w.length(); i++) {
+            String prev = w.substring(0, i) + w.substring(i + 1);   // delete letter i
+            cur = Math.max(cur, dp.getOrDefault(prev, 0) + 1);
         }
-        dp[w] = cur;
-        best = max(best, cur);
+        dp.put(w, cur);
+        best = Math.max(best, cur);
     }
     return best;
 }
@@ -152,11 +150,11 @@ Trace example 1 (sorted: a, b, ba, bca, bda, bdca): a=1, b=1, ba: delete b → "
 
 **Complexity:** O(n²) time and space: 10⁴ cells, each marked once by the DFS and pushed at most once by the BFS → about 2×4×10⁴ neighbour checks. DFS depth could reach 10⁴ (an island that snakes across the grid): mention that, or use an explicit stack / BFS for step 1.
 
-```cpp
-int shortestBridge(vector<vector<int>>& grid) {
-    int n = grid.size();
-    int dr[4] = {-1, 1, 0, 0}, dc[4] = {0, 0, -1, 1};
-    queue<pair<int,int>> q;
+```java
+int shortestBridge(int[][] grid) {
+    int n = grid.length;
+    int[] dr = {-1, 1, 0, 0}, dc = {0, 0, -1, 1};
+    Queue<int[]> q = new ArrayDeque<>();
 
     // 1. find one cell of the first island, then mark the whole island as 2
     int sr = -1, sc = -1;
@@ -164,33 +162,33 @@ int shortestBridge(vector<vector<int>>& grid) {
         for (int c = 0; c < n; c++)
             if (grid[r][c] == 1) { sr = r; sc = c; break; }
 
-    stack<pair<int,int>> st;                // explicit-stack DFS: no deep recursion
-    st.push({sr, sc});
+    Deque<int[]> st = new ArrayDeque<>();   // explicit-stack DFS: no deep recursion
+    st.push(new int[]{sr, sc});
     grid[sr][sc] = 2;
-    while (!st.empty()) {
-        auto [r, c] = st.top(); st.pop();
-        q.push({r, c});                     // every cell of island A starts the BFS
+    while (!st.isEmpty()) {
+        int[] cell = st.pop();
+        q.offer(cell);                      // every cell of island A starts the BFS
         for (int k = 0; k < 4; k++) {
-            int nr = r + dr[k], nc = c + dc[k];
+            int nr = cell[0] + dr[k], nc = cell[1] + dc[k];
             if (nr < 0 || nr >= n || nc < 0 || nc >= n || grid[nr][nc] != 1) continue;
             grid[nr][nc] = 2;
-            st.push({nr, nc});
+            st.push(new int[]{nr, nc});
         }
     }
 
     // 2. multi-source BFS over water, one level = one more flip
     int flips = 0;
-    while (!q.empty()) {
+    while (!q.isEmpty()) {
         int size = q.size();
         for (int i = 0; i < size; i++) {
-            auto [r, c] = q.front(); q.pop();
+            int[] cell = q.poll();
             for (int k = 0; k < 4; k++) {
-                int nr = r + dr[k], nc = c + dc[k];
+                int nr = cell[0] + dr[k], nc = cell[1] + dc[k];
                 if (nr < 0 || nr >= n || nc < 0 || nc >= n) continue;
                 if (grid[nr][nc] == 1) return flips;    // reached island B
                 if (grid[nr][nc] == 0) {
                     grid[nr][nc] = 2;                   // mark on push
-                    q.push({nr, nc});
+                    q.offer(new int[]{nr, nc});
                 }
             }
         }

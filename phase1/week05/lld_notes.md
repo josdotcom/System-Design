@@ -57,7 +57,7 @@ What they **don't** want: a pattern in every class to look clever, interfaces wi
 - **Money:** `int` rupees (or `long` paise) is fine in a round; say "in production I'd use `BigDecimal` or paise as `long`".
 - **Exceptions:** one custom exception per business failure (`XxxFullException`, `InvalidXxxException`), extending `RuntimeException` so you don't need `throws` everywhere. The message names what went wrong.
 - **Enums with fields** (you did `MemberType` with `maxBooks`) are great for fixed lists with data attached.
-- **Compile every 10 minutes.** `javac` + `java` before you say "done". (In the Library you sent "done" 3 times without compiling. In a real round, the interviewer runs it.)
+- **Compile every 10 minutes.** `javac` + `java` before you say "done". (In a real round, the interviewer runs it.)
 
 ### Strategy in one minute (from Week 3; you'll need it this week)
 When a rule has several versions and will get more ("how to pick", "how to price"), put the rule behind an interface and pass it in through the constructor:
@@ -107,15 +107,18 @@ int answer = f.get();                                     // waits for the resul
 pool.shutdown();                                          // no new tasks; workers exit when done
 ```
 
-### Bridge from .NET (you'll recognise all of these)
-| C# | Java |
+### Bridge from Go and Node.js
+| Go | Java |
 |---|---|
-| `lock (obj) { … }` | `synchronized (obj) { … }` |
-| `Interlocked.Increment(ref x)` | `AtomicInteger.incrementAndGet()` |
-| `ConcurrentDictionary<K,V>` | `ConcurrentHashMap<K,V>` |
-| `Task.Run(…)` + `await` | `ExecutorService.submit(…)` + `Future.get()` (or `CompletableFuture`) |
-| `SemaphoreSlim` | `Semaphore` |
-| `volatile` | `volatile` (same idea: visibility only) |
+| `mu.Lock(); defer mu.Unlock()` | `synchronized (obj) { … }`, or `ReentrantLock` with `unlock()` in `finally` |
+| `atomic.AddInt64(&x, 1)` | `AtomicLong.incrementAndGet()` (`AtomicInteger` for an `int`) |
+| `sync.Map` | `ConcurrentHashMap<K,V>` |
+| `go f()` + a channel for the result | `ExecutorService.submit(…)` + `Future.get()` (or `CompletableFuture`) |
+| `sync.WaitGroup` | `CountDownLatch` |
+| a buffered channel used as a queue | `BlockingQueue` |
+| a buffered channel used to limit concurrency | `Semaphore` |
+
+**Coming from Node.js?** Your JavaScript runs on one thread, so `count++` can't be interrupted halfway. In Java, many threads run your code at the same time, so it can. That's the next section.
 
 ---
 

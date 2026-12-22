@@ -4,14 +4,14 @@ Write your answers on paper or in a separate file. Then open the answer key and 
 
 ## Part A: DSA (8 marks)
 1. (2) This is meant to return the **kth largest** element. Find the bug, give an input where it returns the wrong answer, and fix it in one line.
-```cpp
-int kthLargest(vector<int>& nums, int k) {
-    priority_queue<int> heap;
+```java
+int kthLargest(int[] nums, int k) {
+    Queue<Integer> heap = new PriorityQueue<>(Collections.reverseOrder());
     for (int x : nums) {
-        heap.push(x);
-        if (heap.size() > k) heap.pop();
+        heap.offer(x);
+        if (heap.size() > k) heap.poll();
     }
-    return heap.top();
+    return heap.peek();
 }
 ```
 2. (2) Merge these intervals and show the state after each step: `[[1,4], [2,3], [6,8], [5,6], [9,10]]`. Then say what goes wrong if the merge step does `current.end = next.end` instead of using `max`.
@@ -47,7 +47,7 @@ boolean book(String seatId, int userId) {
 
 <details><summary>🔑 Answer key (open only after you finish)</summary>
 
-**1.** `priority_queue<int>` is a **max**-heap. Popping when the size exceeds k throws away the **largest**, so the heap ends up holding the k **smallest**, and `top()` is the kth smallest. Input: `nums = [3,2,1,5,6,4], k = 2` → expected 5, the code returns 2. Fix: `priority_queue<int, vector<int>, greater<int>> heap;` (a min-heap: the top is the weakest of the k largest, the one to drop). (1 mark: bug + input, 1 mark: fix.)
+**1.** `Collections.reverseOrder()` makes it a **max**-heap. Polling when the size exceeds k throws away the **largest**, so the heap ends up holding the k **smallest**, and `peek()` is the kth smallest. Input: `nums = [3,2,1,5,6,4], k = 2` → expected 5, the code returns 2. Fix: `new PriorityQueue<>();` (Java's default is a min-heap: the top is the weakest of the k largest, the one to drop). (1 mark: bug + input, 1 mark: fix.)
 
 **2.** Sort by start: `[1,4] [2,3] [5,6] [6,8] [9,10]`.
 - current `[1,4]`; `[2,3]` overlaps (2 ≤ 4) → end = max(4,3) = 4 → `[1,4]`
@@ -60,24 +60,26 @@ Answer `[[1,4],[5,8],[9,10]]`. With `current.end = next.end`, step 1 gives `[1,3
 **3.** False in general. Coins `{1, 3, 4}`, amount 6: greedy = 4+1+1 (3 coins), best = 3+3 (2 coins). It's right for "canonical" systems like Indian/US currency (1, 2, 5, 10, …). The general case needs **dynamic programming** (coin change, #322, Week 7). (1 mark: counter-example, 1 mark: DP.)
 
 **4.** Each node stores `child[26]` and **`prefixCount`**: how many inserted words pass through this node. `insert`: walk the word, creating missing nodes, and do `prefixCount++` on every node you step into. `countWordsWithPrefix`: walk the prefix; if a child is missing return 0, otherwise return the last node's `prefixCount`. Both O(L).
-```cpp
-struct Node { Node* child[26] = {}; int prefixCount = 0; bool isEnd = false; };
-void insert(Node* root, const string& w) {
-    Node* cur = root;
-    for (char c : w) {
-        if (!cur->child[c - 'a']) cur->child[c - 'a'] = new Node();
-        cur = cur->child[c - 'a'];
-        cur->prefixCount++;
+```java
+class Node { Node[] child = new Node[26]; int prefixCount = 0; boolean isEnd = false; }
+
+void insert(Node root, String w) {
+    Node cur = root;
+    for (char c : w.toCharArray()) {
+        if (cur.child[c - 'a'] == null) cur.child[c - 'a'] = new Node();
+        cur = cur.child[c - 'a'];
+        cur.prefixCount++;
     }
-    cur->isEnd = true;
+    cur.isEnd = true;
 }
-int countWordsWithPrefix(Node* root, const string& p) {
-    Node* cur = root;
-    for (char c : p) {
-        if (!cur->child[c - 'a']) return 0;
-        cur = cur->child[c - 'a'];
+
+int countWordsWithPrefix(Node root, String p) {
+    Node cur = root;
+    for (char c : p.toCharArray()) {
+        if (cur.child[c - 'a'] == null) return 0;
+        cur = cur.child[c - 'a'];
     }
-    return cur->prefixCount;
+    return cur.prefixCount;
 }
 ```
 (1 mark: the per-node counter idea, 1 mark: correct code. DFS-counting the subtree = 0 for the second mark, because it isn't O(len(prefix)).) Inserting the same word twice counts it twice; say so as an assumption.

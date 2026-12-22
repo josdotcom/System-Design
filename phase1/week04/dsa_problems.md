@@ -29,11 +29,11 @@ Time limits: E 15m · M 25m · H 40m.
 ⭐ = asked very often, so make sure you can do it cold.
 
 **For every tree problem, say these out loud before coding** (they're part of step 2):
-1. What does my function **return** for one node? (A height? A bool? A count? A node?)
-2. What does it return for **`nullptr`**, and why is that the right value?
+1. What does my function **return** for one node? (A height? A boolean? A count? A node?)
+2. What does it return for **`null`**, and why is that the right value?
 3. Is the answer the return value itself, or do I need a **separate global** that I update at each node? (#543 and #124 need one. Why?)
 
 **Self-check at the end of the week:**
 1. #104, #110 and #543 all compute a height. What's different about what each one does *with* it?
-2. Why does checking only `node->left->val < node->val < node->right->val` fail for #98? Give a 4-node tree that fools it.
+2. Why does checking only `node.left.val < node.val < node.right.val` fail for #98? Give a 4-node tree that fools it.
 3. #437 uses the same trick as Week 1's #560. What plays the role of the "array" here, and what must you undo when the DFS goes back up?

@@ -1,6 +1,6 @@
 # LLD Exercise: Stock Price Alert System (Tue → Thu → Sat → Sun)
 
-A small version of what Zerodha, Groww or TradingView do. Code goes in `D:\sysDes\phase1\week03\alerts\`. Java.
+A small version of what Zerodha, Groww or TradingView do. Code goes in `phase1/week03/alerts/`. Java.
 
 Use the 4-step method from **Week 2** `lld_notes.md` §1: nouns → fields → verbs and owners → rules. If you haven't read it yet, read it before Part A, because Part A depends on it.
 

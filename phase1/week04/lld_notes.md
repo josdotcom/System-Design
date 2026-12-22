@@ -248,7 +248,7 @@ chain.setNext(new RateLimitHandler()).setNext(new SizeLimitHandler());
 chain.handle(request);
 ```
 
-You've used this already: **ASP.NET Core middleware** (`app.UseAuthentication(); app.UseRateLimiter(); …`) and **Java Servlet filters / Spring Security's filter chain** are Chains of Responsibility. Mention it, it shows real-world understanding.
+You've used this already: **Express middleware** (`app.use(auth); app.use(rateLimit); …`) and **Echo middleware** in Go are Chains of Responsibility, and so are **Java Servlet filters / Spring Security's filter chain**. Mention it, it shows real-world understanding.
 
 Two flavours, know both:
 - **Every handler runs** unless one rejects (middleware, validation, discounts applied one after another).

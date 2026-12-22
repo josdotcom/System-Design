@@ -4,18 +4,19 @@ Write your answers on paper or in a separate file. Then open the answer key and 
 
 ## Part A: DSA (8 marks)
 1. (2) This counts the minutes for #994 Rotting Oranges. It gives the right answer on small grids but times out on a large one full of fresh oranges. Why? Fix it by moving one line.
-```cpp
-// q starts with every rotten orange; fresh = number of fresh ones
+```java
+// q starts with every rotten orange as {r, c}; fresh = number of fresh ones
 int minutes = 0;
-while (!q.empty() && fresh > 0) {
+while (!q.isEmpty() && fresh > 0) {
     int size = q.size();
     for (int i = 0; i < size; i++) {
-        auto [r, c] = q.front(); q.pop();
+        int[] cell = q.poll();
+        int r = cell[0], c = cell[1];
         if (grid[r][c] == 1) { grid[r][c] = 2; fresh--; }
         for (int k = 0; k < 4; k++) {
             int nr = r + dr[k], nc = c + dc[k];
             if (nr < 0 || nr >= R || nc < 0 || nc >= C) continue;
-            if (grid[nr][nc] == 1) q.push({nr, nc});
+            if (grid[nr][nc] == 1) q.offer(new int[]{nr, nc});
         }
     }
     minutes++;
@@ -58,8 +59,8 @@ void addDebt(String from, String to, long paise) {
 <details><summary>🔑 Answer key (open only after you finish)</summary>
 
 **1.** An orange is marked rotten only when it's **popped**, so a fresh orange next to several rotten ones is **pushed once by each** of them before it's popped. On a big grid the queue fills with copies, and every copy pushes its neighbours again: far more than R × C pushes, so it times out. (The minute count can also be off, since copies show up in later levels.) Fix: mark it rotten **when you push it**:
-```cpp
-if (grid[nr][nc] == 1) { grid[nr][nc] = 2; fresh--; q.push({nr, nc}); }
+```java
+if (grid[nr][nc] == 1) { grid[nr][nc] = 2; fresh--; q.offer(new int[]{nr, nc}); }
 ```
 and delete the `if (grid[r][c] == 1)` line after the pop. Each cell now enters the queue at most once → O(R × C). (1 mark: why, 1 mark: fix.)
 

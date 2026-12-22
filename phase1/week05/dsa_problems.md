@@ -29,8 +29,8 @@ Time limits: E 15m · M 25m · H 40m.
 ⭐ = asked very often, so make sure you can do it cold.
 
 **Redo rules (both are cold, 20 min, no notes):**
-- **#560 (Wed):** third attempt. The same 3 bugs happened on Nov 13 and Dec 2 (`nums[i] - k` instead of `prefix - k`, never inserting into the map, no `freq[0] = 1`). Before coding, write these 3 lines as comments: *what goes in the map*, *what I look up*, *what the map starts with and why*.
-- **#567 (Sat):** clean version first (build the first window, check, then `for r = m..n-1`: add `s2[r]`, remove `s2[r-m]`, check). Then the follow-up you chose to do here: keep a `matches` counter (how many of the 26 letters have equal counts) so each step is O(1) instead of O(26). Your open question: when `have[c]++` happens, which cases change `matches`, and how?
+- **#560 (Wed):** third time you solve it. The 3 classic bugs are (`nums[i] - k` instead of `prefix - k`, never inserting into the map, no `freq[0] = 1`). Before coding, write these 3 lines as comments: *what goes in the map*, *what I look up*, *what the map starts with and why*.
+- **#567 (Sat):** clean version first (build the first window, check, then `for r = m..n-1`: add `s2[r]`, remove `s2[r-m]`, check). Then the follow-up: keep a `matches` counter (how many of the 26 letters have equal counts) so each step is O(1) instead of O(26). The question to answer: when `have[c]++` happens, which cases change `matches`, and how?
 
 **Before coding, say which tool fits** (it's step 2 of the checklist this week):
 1. "Top k / kth something" → heap of size **k**. Which kind (min or max), and why that one?

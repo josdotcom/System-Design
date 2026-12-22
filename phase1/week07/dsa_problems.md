@@ -1,4 +1,4 @@
-# Week 7 Problems (14 + 1 stretch), light holiday week
+# Week 7 Problems (14 + 1 stretch), lighter week
 
 Status: `✅` solved alone (**including** checklist steps 1–3 without being asked) · `🟡` needed a hint or a prompt · `R` read the solution (re-solve in 2 days, add it to the tracker's re-solve queue)
 Time limits: E 15m · M 25m · H 40m.
@@ -30,7 +30,7 @@ Time limits: E 15m · M 25m · H 40m.
 *Backtracking (Mon–Wed, Sun #131):*
 1. **What is one decision?** ("At index i: take nums[i] or skip it." "At this level: which unused number goes next?")
 2. **When is a path finished?** (index == n, path size == n, remaining target == 0, every digit used)
-3. **What do I undo on the way back?** (`pop_back()`, `used[i] = false`, put the grid letter back)
+3. **What do I undo on the way back?** (`path.remove(path.size() - 1)`, `used[i] = false`, put the grid letter back)
 
 *DP (Thu–Sun):*
 1. **The state in words:** "`dp[i]` = the most money from the first i houses." If you can't say it in one sentence, don't code yet.

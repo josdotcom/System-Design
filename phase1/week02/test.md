@@ -34,22 +34,22 @@ class ReportService {
 **3.** **Decreasing.** Every index on the stack is still waiting for something bigger. When a bigger value arrives it pops everything smaller, so what remains is decreasing. Indices give you both the value (`nums[idx]`) and the distance (`i - idx`); a value can't give you its position back.
 
 **4.**
-```cpp
-int lengthOfLongestSubstringTwoDistinct(string s) {
-    vector<int> cnt(128, 0);
+```java
+int lengthOfLongestSubstringTwoDistinct(String s) {
+    int[] cnt = new int[128];
     int l = 0, distinct = 0, best = 0;
-    for (int r = 0; r < (int)s.size(); r++) {
-        if (cnt[s[r]]++ == 0) distinct++;
+    for (int r = 0; r < s.length(); r++) {
+        if (cnt[s.charAt(r)]++ == 0) distinct++;
         while (distinct > 2) {
-            if (--cnt[s[l]] == 0) distinct--;
+            if (--cnt[s.charAt(l)] == 0) distinct--;
             l++;
         }
-        best = max(best, r - l + 1);
+        best = Math.max(best, r - l + 1);
     }
     return best;
 }
 ```
-Time O(n), space O(1) (a fixed 128-entry array). Full marks also for a `unordered_map<char,int>` version that erases a key when its count reaches 0 and uses `map.size()`.
+Time O(n), space O(1) (a fixed 128-entry array). Full marks also for a `HashMap<Character, Integer>` version that removes a key when its count reaches 0 and uses `map.size()`.
 
 **5.** Vertical: + no code changes, simple; − hardware ceiling, single point of failure, cost rises steeply. Horizontal: + almost unlimited, survives a machine failure; − needs stateless servers + a load balancer, more moving parts.
 

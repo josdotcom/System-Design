@@ -1,6 +1,6 @@
 # Midterm Paper 5: Behavioral (5 questions, ~20 minutes)
 
-> ## ⛔ STOP: open this only on **Sun, Mar 28**.
+> ## ⛔ STOP: open this only on **Sun, Mar 14**.
 > Best: tell Claude **"start midterm paper 5"**. I'll ask the questions one at a time, time each answer, and ask one follow-up, like a real hiring manager.
 
 &nbsp;
@@ -38,7 +38,7 @@ After each answer, the interviewer (me) asks **one** follow-up, e.g. "What would
 
 | ✓ | Check | What it sounds like |
 |---|---|---|
-| 1 | **Situation + Task in ≤ 20 seconds** | "We had a .NET API serving invoices to ~200 clients; after a release, exports started timing out. I owned the export module." |
+| 1 | **Situation + Task in ≤ 20 seconds** | "We had an API serving invoices to ~200 clients; after a release, exports started timing out. I owned the export module." |
 | 2 | **"I", not "we"**, in the Action | "I added timing logs around each step…", not "we looked into it" |
 | 3 | **Concrete actions** (2–4 steps you can picture) | what you checked, what you tried first, what you changed, whom you told |
 | 4 | **A clear Result, with a number** if at all possible | "Export time went from ~40 s to 3 s; no timeouts in the next 2 months." For the mistake story: what you changed so it can't happen again |

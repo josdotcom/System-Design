@@ -5,13 +5,13 @@ Write your answers on paper or in a separate file. Then open the answer key and 
 ## Part A: DSA (8 marks)
 1. (2) Edit Distance (#72) from `"sea"` to `"eat"`. Draw the full `(n+1) × (m+1)` table with its row 0 and column 0, fill it, and give the answer. Then say which neighbour of a cell means **insert** and explain why in one sentence.
 2. (2) A classmate's #416 Partition Equal Subset Sum passes the examples but fails some tests:
-```cpp
-bool canPartition(vector<int>& nums) {
+```java
+boolean canPartition(int[] nums) {
     int total = 0;
     for (int x : nums) total += x;
-    if (total % 2) return false;
+    if (total % 2 != 0) return false;
     int target = total / 2;
-    vector<bool> dp(target + 1, false);
+    boolean[] dp = new boolean[target + 1];
     dp[0] = true;
     for (int x : nums)
         for (int s = x; s <= target; s++)
@@ -23,15 +23,15 @@ Give an input with 3 numbers where it returns the wrong answer, say what it retu
 
 3. (2) Coin Change II (#518), `amount = 3`, `coins = [1, 2]`. (a) What's the correct answer? List the ways. (b) A classmate puts the amount loop **outside** and the coin loop inside. What does their code return, and what is it counting? (c) Why does "coins outside" count each combination once?
 4. (2) This #5 Longest Palindromic Substring returns `"c"` for `"cbbd"` instead of `"bb"`. What's missing? Fix it, and give the time and space complexity of the fixed version. How many centers does a string of length n have?
-```cpp
-string longestPalindrome(string s) {
+```java
+String longestPalindrome(String s) {
     int bestL = 0, bestLen = 1;
-    for (int i = 0; i < (int)s.size(); i++) {
+    for (int i = 0; i < s.length(); i++) {
         int l = i, r = i;
-        while (l >= 0 && r < (int)s.size() && s[l] == s[r]) { l--; r++; }
+        while (l >= 0 && r < s.length() && s.charAt(l) == s.charAt(r)) { l--; r++; }
         if (r - l - 1 > bestLen) { bestLen = r - l - 1; bestL = l + 1; }
     }
-    return s.substr(bestL, bestLen);
+    return s.substring(bestL, bestL + bestLen);
 }
 ```
 

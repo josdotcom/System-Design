@@ -15,18 +15,18 @@ The question asks about a **contiguous** subarray or substring (longest, shortes
 
 **Fixed size k:** add the new element on the right and drop the one that fell off the left.
 
-```cpp
-int sum = 0, best = INT_MIN;
+```java
+int sum = 0, best = Integer.MIN_VALUE;
 for (int r = 0; r < n; r++) {
-    sum += nums[r];                       // add the new right element
-    if (r >= k) sum -= nums[r - k];       // drop the element that left the window
-    if (r >= k - 1) best = max(best, sum);  // the window is full from r = k-1 on
+    sum += nums[r];                              // add the new right element
+    if (r >= k) sum -= nums[r - k];              // drop the element that left the window
+    if (r >= k - 1) best = Math.max(best, sum);  // the window is full from r = k-1 on
 }
 ```
 
 **Variable size:** grow the right edge every step, and shrink the left edge **while** the window breaks the rule.
 
-```cpp
+```java
 int l = 0, best = 0;
 for (int r = 0; r < n; r++) {
     add(nums[r]);                         // 1. grow: take in the new element
@@ -34,7 +34,7 @@ for (int r = 0; r < n; r++) {
         remove(nums[l]);
         l++;
     }
-    best = max(best, r - l + 1);          // 3. now the window is valid: record it
+    best = Math.max(best, r - l + 1);     // 3. now the window is valid: record it
 }
 ```
 
@@ -57,19 +57,21 @@ for (int r = 0; r < n; r++) {
 ### Traps
 - `if` instead of `while` when shrinking: one shrink step might not be enough.
 - Window length is `r - l + 1`, not `r - l`.
-- `vector<int> count(26)` for lowercase letters only. Check the constraints: "printable ASCII" needs 128.
+- `new int[26]` for lowercase letters only. Check the constraints: "printable ASCII" needs 128.
 
 ---
 
 ## 2. Stack
 
-LIFO: last in, first out. In C++: `stack<int> st;` with `push`, `pop`, `top`, `empty`, `size`. All of them are O(1).
+LIFO: last in, first out. In Java: `Deque<Integer> st = new ArrayDeque<>();` with `push`, `pop`, `peek`, `isEmpty`, `size`. All of them are O(1). Don't use the old `Stack` class: it's a slower, synchronized leftover, and interviewers notice.
 
 **When to think "stack":** something must be **matched with the most recent unmatched thing**. Brackets, undo, "evaluate when the operator arrives", going back up a path.
 
-**⚠️ Trap:** `st.top()` or `st.pop()` on an empty stack is **undefined behaviour** in C++. It doesn't throw an exception, it may just return garbage. Always check `!st.empty()` first, and think about what an empty stack *means* in your problem.
+**⚠️ Trap:** on an empty stack, `st.pop()` throws `NoSuchElementException`, and `st.peek()` returns `null`, so `int x = st.peek()` throws `NullPointerException`. Always check `!st.isEmpty()` first, and think about what an empty stack *means* in your problem.
 
-A `vector<int>` works as a stack too (`push_back`, `back`, `pop_back`), and lets you look at any element. Some solutions prefer that.
+**⚠️ Trap 2:** `st.peek() == st2.peek()` compares two `Integer` **objects**. Use `.equals()` or put one in an `int` first. (This one breaks #155 Min Stack for values above 127.)
+
+An `ArrayList<Integer>` works as a stack too (`add`, `get(size - 1)`, `remove(size - 1)`), and lets you look at any element.
 
 ---
 
@@ -81,13 +83,13 @@ A `vector<int>` works as a stack too (`push_back`, `back`, `pop_back`), and lets
 ### The idea
 Keep a stack of **indices whose answer hasn't been found yet**. Their values are in **decreasing** order from bottom to top. When a new element arrives that is bigger than the top, **it is the answer for the top**: pop the top and record it. Keep popping while the new element is still bigger. Then push the new index.
 
-```cpp
-vector<int> nextGreater(n, -1);
-stack<int> st;                               // indices, values decreasing bottom → top
+```java
+int[] nextGreater = new int[n];
+Arrays.fill(nextGreater, -1);
+Deque<Integer> st = new ArrayDeque<>();      // indices, values decreasing bottom → top
 for (int i = 0; i < n; i++) {
-    while (!st.empty() && nums[i] > nums[st.top()]) {
-        nextGreater[st.top()] = nums[i];     // nums[i] is the first bigger value to its right
-        st.pop();
+    while (!st.isEmpty() && nums[i] > nums[st.peek()]) {
+        nextGreater[st.pop()] = nums[i];     // nums[i] is the first bigger value to its right
     }
     st.push(i);
 }
