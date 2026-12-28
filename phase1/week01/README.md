@@ -11,9 +11,9 @@ Files: `dsa_notes.md` · `dsa_problems.md` · `hld_notes.md` · `lld_notes.md` �
 ---
 
 ### Mon, Dec 28 (2h)
-- [ ] Read `dsa_notes.md` §1 Hashing (15m)
-- [ ] DSA: #1 Two Sum, #217 Contains Duplicate, #242 Valid Anagram (warm-ups, aim for 10 min each)
-- [ ] HLD: `hld_notes.md` §1 How a request travels. Then close the notes and draw it from memory
+- [x] Read `dsa_notes.md` §1 Hashing (15m) *(done early, Dec 24, taught in chat)*
+- [x] DSA: #1 Two Sum, #217 Contains Duplicate, #242 Valid Anagram (warm-ups, aim for 10 min each) *(3/3: #1 🟡 ~6 min Dec 24, re-solved Dec 28 in 6 min · #217 🟡 5 min · #242 🟡 11 min)*
+- [x] HLD: `hld_notes.md` §1 How a request travels. Then close the notes and draw it from memory *(done Dec 28, 36 min: flow right, one-liners need a second pass; see `day1/RequestFlow.md`)*
 
 ### Tue, Dec 29 (2h)
 - [ ] DSA: #49 Group Anagrams, #347 Top K Frequent Elements

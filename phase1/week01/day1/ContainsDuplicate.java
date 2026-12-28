@@ -10,26 +10,34 @@ import java.util.*;
  *          [1, 2, 3, 4] -> false
  *
  * BEFORE CODING, fill these in:
- *   1. Clarifying question(s):
- *   2. Brute force:
- *      Better approach, and why it works:
- *   3. Time complexity:
- *      Space complexity:
- *      Steps when n = 10,000 (brute force vs better):
+ *   1. Clarifying question(s): if there is any no appearing twice we have to flag the array as it contains duplicate
+ *   2. Brute force: O(n^2) checking every no against every no
+ *      Better approach, and why it works: better is sorting then checking which reduce the time complexity to O(nlogn + n) and best approach is to use hashset which reduces time complexity to O(n) by using extra O(n) space
+ *   3. Time complexity: O(n)
+ *      Space complexity: O(n)
+ *      Steps when n = 10,000 (brute force vs better): 100000000 -> brute , 10000 -> best
  *
- * Start time:
- * End time:
+ * Start time: 17:02 (Mon, Dec 28)
+ * End time: 17:07
  *
  * Filled in by Claude after the review:
- *   Tests:
- *   Time taken:
- *   Status (Solved / Hint / Solution):
+ *   Tests: 7/7 PASS
+ *   Time taken: 5 min (17:02 to 17:07)
+ *   Status (Solved / Hint / Solution): Hint. Code, approach and complexity were all yours, but
+ *     step 1 restates the problem instead of asking a question.
  */
 public class ContainsDuplicate {
 
     public static boolean containsDuplicate(int[] nums) {
         // Replace this line with your code
-        throw new UnsupportedOperationException("not written yet");
+        int n = nums.length;
+        Set<Integer> set = new HashSet<>();
+        for(int i=0; i<n; i++){
+            if(set.contains(nums[i])) return true;
+            set.add(nums[i]);
+        }
+        return false;
+        // throw new UnsupportedOperationException("not written yet");
     }
 
     // ---------- Tests: don't change below this line ----------

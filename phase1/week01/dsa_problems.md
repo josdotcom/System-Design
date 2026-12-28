@@ -5,9 +5,9 @@ Time limits: E 15m · M 25m · H 40m. Write down **time and space complexity** f
 
 | # | Problem | Diff | Pattern | Day | Status | Time | Notes |
 |---|---|---|---|---|---|---|---|
-| 1 | [Two Sum](https://leetcode.com/problems/two-sum/) | E | hash map: value → index | Mon | | | |
-| 217 | [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/) | E | hash set | Mon | | | |
-| 242 | [Valid Anagram](https://leetcode.com/problems/valid-anagram/) | E | count array[26] | Mon | | | |
+| 1 | [Two Sum](https://leetcode.com/problems/two-sum/) | E | hash map: value → index | Mon | 🟡 | ~6m | Done Dec 24. Hint on the approach (look up the complement). Assumed unique numbers at first. Re-solved Dec 28 (2 days late): 6/6 in 6m, code alone. Complexity + numbers right; no clarifying questions; approach just said "hashing" |
+| 217 | [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/) | E | hash set | Mon | 🟡 | 5m | Dec 28. 7/7, code alone, clean. Gave brute force, sort O(n log n), and HashSet O(n) with step counts. Step 1 was not a question |
+| 242 | [Valid Anagram](https://leetcode.com/problems/valid-anagram/) | E | count array[26] | Mon | 🟡 | 11m | Dec 28. 8/8. Used 2 HashMaps + Map.equals (looked up equals). Step 1 "nothing to clarify": missed the character-set question, which decides int[26] vs HashMap. Clean version is in the file |
 | 49 | [Group Anagrams](https://leetcode.com/problems/group-anagrams/) | M | hash with a *derived key* | Tue | | | |
 | 347 | [Top K Frequent Elements](https://leetcode.com/problems/top-k-frequent-elements/) | M | count + bucket sort (or heap) | Tue | | | |
 | 238 | [Product of Array Except Self](https://leetcode.com/problems/product-of-array-except-self/) | M | prefix × suffix | Wed | | | |
