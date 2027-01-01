@@ -4,13 +4,17 @@
 **HLD:** three full designs with the framework: **chat (WhatsApp)**, **news feed with photos**, **notification system**
 **LLD:** **LRU cache** (Thu, 60 min) and **rate limiter** (Sat, 90 min), both thread-safe · **Behavioral:** your 5 STAR stories for the midterm
 
-Files: `dsa_notes.md` · `dsa_problems.md` · `hld_notes.md` · `lld_notes.md` · `lld_exercise.md` · `behavioral_notes.md` · `test.md`
+**Job skills:** SQL `LAG`, `LEAD` and running totals · Spring Boot testing + the interview question bank · AI-code drill #5
+
+Files: `dsa_notes.md` · `dsa_problems.md` · `hld_notes.md` · `lld_notes.md` · `lld_exercise.md` · `behavioral_notes.md` · `job_skills.md` · `test.md`
 
 **This is the last teaching week before the midterm.** Next comes Buffer 2 (Mar 15–21), then the midterm from **Mon, Mar 22** (`phase1/week09/`).
 
 ---
 
 ## What's new this week
+
+- **Job skills, last block** (`job_skills.md`, about 1 hour 45 minutes): one SQL problem on Mon and Wed, Spring Boot testing on Saturday (you add a real test to SecureAuth), and an AI-code drill on Sunday. §2.4 is the bank of 18 Spring Boot interview questions from Weeks 4–8: say **"quiz me on Spring Boot"** any time.
 
 - **DP gets a second dimension.** Same four questions as Week 7 (state, transition, base case, order), but the state is now `dp[r][c]` or `dp[i][j]`. Say the state **in one English sentence** before writing any code. If you can't, you're not ready to code.
 - **Mixed timed sets (Sat and Sun).** Two unseen problems, 60 minutes, no notes, and nobody tells you the topic. That's the midterm DSA format, so treat them as a rehearsal: full checklist out loud, timer running.
@@ -38,6 +42,7 @@ Files: `dsa_notes.md` · `dsa_problems.md` · `hld_notes.md` · `lld_notes.md` �
 - [ ] DSA: #62 Unique Paths ⭐, #64 Minimum Path Sum
 - [ ] HLD: `hld_notes.md` intro + §1 Design a chat app. Then close the notes and redraw the diagram and the "Bharat offline" path from memory
 - [ ] Behavioral: read `behavioral_notes.md` §1–§3 (15m)
+- [ ] SQL (25m today): read `job_skills.md` §1 once (10m), then #180 Consecutive Numbers
 
 ### Tue, Mar 9 (2h)
 - [ ] Read `dsa_notes.md` §2 Two strings, one table (15m)
@@ -51,6 +56,7 @@ Files: `dsa_notes.md` · `dsa_problems.md` · `hld_notes.md` · `lld_notes.md` �
 - [ ] DSA: #416 Partition Equal Subset Sum ⭐, #494 Target Sum
 - [ ] HLD: `hld_notes.md` §2 Design a news feed with photos. Then explain the fan-out table and the upload flow out loud without the notes
 - [ ] Behavioral: story **#2** (disagreement) (20m)
+- [ ] SQL (15m): #1204 Last Person to Fit in the Bus
 
 ### Thu, Mar 11 (2h)
 - [ ] DSA: #518 Coin Change II (and say out loud why the loops can't be swapped)
@@ -61,12 +67,14 @@ Files: `dsa_notes.md` · `dsa_problems.md` · `hld_notes.md` · `lld_notes.md` �
 - [ ] Read `dsa_notes.md` §4 Palindromes (10m)
 - [ ] DSA: #5 Longest Palindromic Substring ⭐
 - [ ] HLD: `hld_notes.md` §3 Notification system, steps 1–4 (requirements → data model). Just read; the rest is on Sunday
+- [ ] Behavioral: `behavioral_notes.md` §6 "How do you use AI tools in your work?" Fill in the template, say it once against a 90-second timer, send me the bullets (20m)
 
 ### Sat, Mar 13 (5h)
 - [ ] Read `dsa_notes.md` §5 States per step, §6 Saving space (15m)
 - [ ] DSA block (2.5h): #647 Palindromic Substrings, #221 Maximal Square, #97 Interleaving String. Then **Mixed set A** (60 minutes, no notes, both together): #438, #103. Write down your time for each
 - [ ] LLD block (2.5h): read `lld_notes.md` §4 Rate limiters in code, §5 Many keys, many threads (20m). Then `lld_exercise.md` **Part C**: rate limiter, **a full 90-minute round**, design included. Note what runs at 90 min, then finish. It must compile and print the expected demo output
 - [ ] Behavioral: story **#4** (a mistake / failure) (20m)
+- [ ] Spring Boot (60m): `job_skills.md` §2 Tests, running it, question bank (30m read), then the §2.5 task (30m): one real unit test pushed to SecureAuth with a green CI run
 
 ### Sun, Mar 14 (5h)
 - [ ] DSA: #309 Best Time to Buy and Sell Stock with Cooldown
@@ -74,8 +82,9 @@ Files: `dsa_notes.md` · `dsa_problems.md` · `hld_notes.md` · `lld_notes.md` �
 - [ ] Stretch, only if you have energy: #312 Burst Balloons (H) (`dsa_notes.md` §7)
 - [ ] LLD: `lld_exercise.md` **Part D** (fixed window, `ConcurrencyDemo`) + review questions in `ratelimiter/review.md`
 - [ ] HLD: finish `hld_notes.md` §3 (steps 5–7), then §4 and the §5 practice questions out loud (use the 4-part failure answer on Q8)
-- [ ] Behavioral: story **#5** (learning fast / proudest work). Then rehearse **all five** out loud with a 2-minute timer (`behavioral_notes.md` §5)
-- [ ] **Week 8 `test.md`**, closed book (45m). Self-grade
+- [ ] Behavioral: story **#5** (learning fast / proudest work). Then rehearse **all five** out loud with a 2-minute timer (`behavioral_notes.md` §5), plus the §6 AI answer once (90 seconds)
+- [ ] AI-code drill #5 (15m): `job_skills.md` §3 (a database report method). Send me your list, then the rewritten method
+- [ ] **Week 8 `test.md`**, closed book (45m), then Part D: job skills (10m, scored separately). Self-grade
 - [ ] Fill the Weekly Log row in `Prep_Tracker.xlsx` + copy `templates/weekly_review.md` → `review.md` here
 - [ ] **Midterm on Mar 22 (after Buffer 2):** read `phase1/week09/README.md` (the rules and the timetable **only**, not the papers)
 - [ ] Tell Claude: **"Week 8 done, review my tracker"**

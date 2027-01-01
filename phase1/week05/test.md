@@ -1,4 +1,4 @@
-# Week 5 Test (closed book, 45 min, 20 marks)
+# Week 5 Test (closed book, 45 min, 20 marks + Part D: 10 min, 4 marks)
 
 Write your answers on paper or in a separate file. Then open the answer key and self-grade honestly.
 
@@ -42,6 +42,21 @@ boolean book(String seatId, int userId) {
 }
 ```
 11. (2) In a machine-coding round, a requirement says "the fee rules will change". Write the interface, one implementation (₹20 per started hour, minimum 1 hour, given minutes parked), and show how the service receives it. Which SOLID principle does this follow?
+
+## Part D: Job skills (4 marks, 10 extra minutes, scored separately)
+12. (2) SQL. Table: `payments(id, user_id, amount, status)`, where `status` is `'OK'` or `'FAILED'` and `amount` can be `NULL`.
+   (a) Write a query that returns each `user_id` with its number of OK payments, only for users with at least 3 OK payments.
+   (b) What is the difference between `COUNT(*)` and `COUNT(amount)`?
+13. (2) Spring Data JPA.
+   (a) `Author` has a lazy `@OneToMany` list of books. This code runs with 200 authors in the table. How many SQL queries run? What is the problem called? Give one fix.
+```java
+List<Author> authors = authorRepository.findAll();
+int total = 0;
+for (Author a : authors) {
+    total += a.getBooks().size();
+}
+```
+   (b) A `@Transactional` method saves an order and then throws a checked `IOException`. Is the saved order rolled back? Why? How do you change that?
 
 ---
 
@@ -132,5 +147,17 @@ class ParkingLot {
 // Main: new ParkingLot(new HourlyFee());
 ```
 Follows **Open/Closed** (new fee rules = new classes, `ParkingLot` isn't edited) and **Dependency Inversion** (the lot depends on the interface, handed in through the constructor). Either one is full marks. (1 mark: interface + implementation with correct rounding, 1 mark: constructor injection + principle.) `(minutes + 59) / 60` is integer "round up"; `Math.ceil(minutes / 60)` with two `long`s is a bug (the division already rounded down).
+
+**12.** (a)
+```sql
+SELECT user_id, COUNT(*) AS ok_payments
+FROM payments
+WHERE status = 'OK'
+GROUP BY user_id
+HAVING COUNT(*) >= 3;
+```
+(1 mark. `WHERE COUNT(*) >= 3` is 0: an aggregate can't go in `WHERE`. `SUM(CASE WHEN status = 'OK' THEN 1 ELSE 0 END)` with the same `HAVING` is also full marks.) (b) `COUNT(*)` counts rows. `COUNT(amount)` counts only the rows where `amount` is not `NULL`. (1 mark.)
+
+**13.** (a) **201** queries: 1 for the authors + 1 per author for its books. The **N+1 problem**. Fix: load the books in the same query with `JOIN FETCH` (`SELECT a FROM Author a LEFT JOIN FETCH a.books`) or `@EntityGraph(attributePaths = "books")`; or, since only a count is needed, one `COUNT` query. (1 mark: number + name + one fix.) (b) **No.** By default `@Transactional` rolls back only on a `RuntimeException` (unchecked), so the transaction commits and the order stays. Use `@Transactional(rollbackFor = Exception.class)`, or throw a runtime exception. (1 mark.)
 
 </details>

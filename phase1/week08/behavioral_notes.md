@@ -110,3 +110,71 @@ Write them as bullets, **not** full scripts. Memorised scripts sound memorised. 
 ### Also have ready (not graded at the midterm, but asked everywhere)
 - **"Tell me about yourself"** (60–90 s): current role and stack → one or two things you've built or fixed, with a number → what you're looking for and why ("I want to work on Java backend systems at scale").
 - **"Why are you looking to move?"**: positive and forward-looking ("I want to grow in X"), never complaining about your current employer.
+
+---
+
+## 6. "How do you use AI tools in your work?"
+
+Interviewers now ask this in most loops, often right after "Tell me about yourself". It is not graded at the midterm, but prepare it like a sixth story.
+
+**What they're really checking:** that you stay the engineer. They want to hear that you use the tools, that you check what they produce, and that you can still do the work without them. Both extremes fail: "I don't use AI" sounds out of date, and "AI writes my code" sounds like you can't.
+
+### The 4 parts (about 90 seconds in total)
+
+| Part | What to say | Time |
+|---|---|---|
+| 1. Where I use it | 2–3 concrete tasks from your real work | ~20 s |
+| 2. Where I don't | 1–2 limits, each with a reason | ~15 s |
+| 3. How I check it | the steps you do every time before the code is yours | ~20 s |
+| 4. One true story | a time the AI output was wrong and you caught it: what it was, how you caught it, what you did | ~35 s |
+
+Part 4 is a small STAR story, so the §1 rules apply: "I", one decision with a reason, a result.
+
+### A worked example (generic: build your own, don't copy this one)
+
+> **Where:** "I use an AI assistant daily for three things: the first draft of repetitive code like DTOs and mappers, unit-test cases for a method I've already written, and getting a quick summary of a module I haven't seen before."
+> **Where not:** "I don't let it decide a design, and I don't paste customer data or secrets into it. For security code such as login or payments I write the logic myself and use it only to review."
+> **How I check:** "Whatever it gives me, I read every line before it goes into my branch. I run the existing tests, add tests for the edges like empty input and the last page, and if I can't explain a line in code review, I don't commit it."
+> **Story:** "Last month I asked it for a paging helper for a report screen. The code looked clean, but when I tested the last page it threw an exception, and page 1 skipped the first ten rows, because it treated the page number as starting from 0. I fixed the index, added tests for the first page, the last page and a page past the end, and now I always test those three cases on any paging code."
+
+About 1 minute 20 seconds out loud. Notice that the story is small and that it names the exact bug, how it was caught and what changed afterwards.
+
+### Where your material comes from
+
+- **Your job:** you already use AI-assisted coding at work. Pick tasks you really did.
+- **The Sunday drills:** by this week you have done AI-code drills #1–#4 (`job_skills.md` §3 in Weeks 4–7). The checking steps you used there are your part 3. If you have no work story for part 4 yet, be honest about the source: "When I practise reviewing AI-written code, the most common problem I find is …".
+
+### Template
+
+```
+1. Where I use it (2–3 real tasks):
+   - ___________________________________________________________
+   - ___________________________________________________________
+2. Where I don't, and why (1–2):
+   - ___________________________________________________________
+3. How I check it (the steps I do every time):
+   - ___________________________________________________________
+   - ___________________________________________________________
+4. One true story:
+   What I asked for: ____________________________________________
+   What was wrong:   ____________________________________________
+   How I caught it:  ____________________________________________
+   What I did / what I do differently now: ______________________
+
+Likely follow-ups and my one-line answers:
+  - Which tools do you use? ___________________________________________
+  - Has it made you faster? At what? ___________________________________
+  - What would you do if the tool were not available? ____________________
+  - Would you trust it to write code you don't understand? _______________
+```
+
+### Rules
+
+- **Only true things.** Follow-ups come fast ("show me the prompt", "what was the bug exactly?"), and an invented story falls apart on the second question.
+- **Name the checking steps.** "I review it carefully" says nothing. "I read every line, run the tests and add edge cases" is an answer.
+- **Follow your company's rules and say so.** If your employer limits which tools or what code you may share, mention it. It shows judgement.
+- **No company secrets**, same as every other story.
+
+### Task (20 minutes, Friday)
+
+Fill in the template as bullets, then say it once out loud against a **90-second** timer. Send me the bullets. On Sunday, rehearse it once together with the five stories.

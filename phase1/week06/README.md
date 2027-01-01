@@ -4,11 +4,15 @@
 **HLD:** message queues and Kafka, async processing, delivery guarantees and idempotent consumers, API design (REST, gRPC), idempotency keys
 **LLD:** **two timed rounds with the design inside the timer**: Snake & Ladder (Thu, 60 min) and Splitwise (Sat, 90 min) · injecting time/randomness · money in Java (no `double`)
 
-Files: `dsa_notes.md` · `dsa_problems.md` · `hld_notes.md` · `lld_notes.md` · `lld_exercise.md` · `test.md`
+**Job skills:** SQL subqueries · Spring validation, DTOs and error handling · AI-code drill #3
+
+Files: `dsa_notes.md` · `dsa_problems.md` · `hld_notes.md` · `lld_notes.md` · `lld_exercise.md` · `job_skills.md` · `test.md`
 
 ---
 
 ## What's new this week
+
+- **Job skills continue** (`job_skills.md`, about 2 extra hours): one SQL problem on Mon, Wed and Fri, Spring validation and error handling on Saturday with your SecureAuth repo, and an AI-code drill on Sunday (a wallet service: money and retries, both from this week).
 
 - **The design goes inside the timer.** Last week you had two days to design the Parking Lot on paper. Real rounds don't give you that. Tuesday is a 12-minute design drill; Thursday and Saturday are full rounds where the clock starts when you read the problem. `lld_notes.md` §1 has the minute-by-minute plan and the rule that saves rounds: **start coding by minute 20 even if the design isn't perfect**.
 - **Don't read the Splitwise requirements before Saturday.** Reading the problem cold is part of the practice.
@@ -34,6 +38,7 @@ Files: `dsa_notes.md` · `dsa_problems.md` · `hld_notes.md` · `lld_notes.md` �
 - [ ] Read `dsa_notes.md` §1 Graph basics, DFS and BFS (20m)
 - [ ] DSA: #733 Flood Fill, #200 Number of Islands ⭐, #695 Max Area of Island
 - [ ] HLD: `hld_notes.md` §1 Why async, §2 Message queues
+- [ ] SQL (25m today): read `job_skills.md` §1 once (10m), then #183 Customers Who Never Order
 
 ### Tue, Jan 19 (2h)
 - [ ] DSA: #994 Rotting Oranges ⭐, #133 Clone Graph ⭐
@@ -43,6 +48,7 @@ Files: `dsa_notes.md` · `dsa_problems.md` · `hld_notes.md` · `lld_notes.md` �
 ### Wed, Jan 20 (2h)
 - [ ] DSA: #130 Surrounded Regions, #127 Word Ladder ⭐ (H)
 - [ ] HLD: `hld_notes.md` §3 Kafka, §4 Delivery guarantees and idempotent consumers
+- [ ] SQL (15m): #176 Second Highest Salary
 
 ### Thu, Jan 21 (2h)
 - [ ] Read `dsa_notes.md` §2 Topological sort (10m)
@@ -53,17 +59,20 @@ Files: `dsa_notes.md` · `dsa_problems.md` · `hld_notes.md` · `lld_notes.md` �
 - [ ] Read `dsa_notes.md` §3 Union-Find (15m)
 - [ ] DSA: #547 Number of Provinces, #684 Redundant Connection ⭐
 - [ ] HLD: `hld_notes.md` §5 API design, §6 Idempotency keys. Then answer the §7 practice questions out loud (use the 4-part failure answer on Q8)
+- [ ] SQL (15m): #184 Department Highest Salary
 
 ### Sat, Jan 23 (5h)
 - [ ] Read `dsa_notes.md` §4 Dijkstra (15m)
 - [ ] DSA block (2.5h): #417 Pacific Atlantic Water Flow, #743 Network Delay Time ⭐, #1631 Path With Minimum Effort, #721 Accounts Merge
 - [ ] LLD block (2.5h): read `lld_notes.md` §4 Money, §5 Compute vs keep up to date (15m). Then `lld_exercise.md` **Part C**: Splitwise, **a full 90-minute round**, design included. Note what runs at 90 min, then finish. It must compile and print the expected demo output
+- [ ] Spring Boot (60m): `job_skills.md` §2 Requests in, errors out (30m read), then the §2.6 task on your SecureAuth repo (30m). Send me the 5 answers
 
 ### Sun, Jan 24 (5h)
 - [ ] DSA: #787 Cheapest Flights Within K Stops, #1584 Min Cost to Connect All Points
 - [ ] Stretch, only if you have energy: #778 Swim in Rising Water (H)
 - [ ] LLD: `lld_notes.md` §6 Thread safety in a ledger, then `lld_exercise.md` **Part D** (PERCENT split, settle-up plan, `ConcurrencyDemo`) + review questions
-- [ ] **Week 6 `test.md`**, closed book (45m). Self-grade
+- [ ] AI-code drill #3 (15m): `job_skills.md` §3 (a wallet service), after `lld_notes.md` §6. Send me your bug list, then the fixed code
+- [ ] **Week 6 `test.md`**, closed book (45m), then Part D: job skills (10m, scored separately). Self-grade
 - [ ] Fill the Weekly Log row in `Prep_Tracker.xlsx` + copy `templates/weekly_review.md` → `review.md` here
 - [ ] Tell Claude: **"Week 6 done, review my tracker"**
 

@@ -1,4 +1,4 @@
-# Week 4 Test (closed book, 45 min, 20 marks)
+# Week 4 Test (closed book, 45 min, 20 marks + Part D: 10 min, 4 marks)
 
 Write your answers on paper or in a separate file. Then open the answer key and self-grade honestly.
 
@@ -34,6 +34,27 @@ class Ticket {
 ```
 10. (2) A pizza costs ₹200; cheese burst +₹80; extra cheese +₹40 (can be added twice). Write the interface, the base class and **one** add-on class using Decorator. Then write the one line that builds "pizza + cheese burst + extra cheese + extra cheese" and say what it costs.
 11. (2) Draw (ASCII or Mermaid) a class diagram for: a `Playlist` has many `Song`s; deleting a playlist doesn't delete songs. A `Song` has exactly one `AudioFile`, which is deleted with the song. Which relationship is composition and which is aggregation?
+
+## Part D: Job skills (4 marks, 10 extra minutes, scored separately)
+12. (2) SQL. Tables: `authors(id, name, city)` and `books(id, title, author_id)`.
+   (a) Write a query that lists every author's name next to each of their book titles. An author with no book must still appear, with `NULL` as the title.
+   (b) `SELECT name FROM authors WHERE city <> 'Pune'` is meant to return everyone who is not in Pune. One author has `city = NULL`. Is that author returned? Why? Fix the query.
+13. (2) Spring Boot.
+```java
+@Service
+public class OrderService {
+    @Autowired
+    private OrderRepository orderRepository;
+    private String currentUserEmail;
+
+    public void place(String email, OrderRequest request) {
+        this.currentUserEmail = email;
+        // ... saves the order, then sends a mail to currentUserEmail
+    }
+}
+```
+   (a) Rewrite the injection the recommended way and give two reasons it is better.
+   (b) What is wrong with the `currentUserEmail` field? How many `OrderService` objects exist while the app runs?
 
 ---
 
@@ -123,5 +144,23 @@ classDiagram
     Song "1" *-- "1" AudioFile : composition
 ```
 Playlist–Song is **aggregation** (hollow diamond at Playlist): songs live on without the playlist, and a song can be in many playlists. Song–AudioFile is **composition** (filled diamond at Song): the file is deleted with the song. (1 mark: diagram with the right diamond on the right end, 1 mark: naming both correctly with the reason.)
+
+**12.** (a)
+```sql
+SELECT a.name, b.title
+FROM authors a
+LEFT JOIN books b ON b.author_id = a.id;
+```
+(1 mark; an `INNER JOIN` is 0, because it drops authors with no book.) (b) No. `NULL <> 'Pune'` is unknown, not true, and `WHERE` keeps only rows where the condition is true. Fix: `WHERE city <> 'Pune' OR city IS NULL`. (1 mark: reason + fix.)
+
+**13.** (a)
+```java
+private final OrderRepository orderRepository;
+
+public OrderService(OrderRepository orderRepository) {
+    this.orderRepository = orderRepository;
+}
+```
+Reasons (any two): the field can be `final`; the object can't exist without its dependency; the dependencies are visible in the constructor; a test can call `new OrderService(fakeRepo)` without Spring. (1 mark.) (b) A bean is a **singleton** by default: **one** `OrderService` object, shared by every request thread. Two requests at the same time overwrite each other's `currentUserEmail`, so a mail can go to the wrong user. Keep it as a parameter or a local variable. (1 mark.)
 
 </details>

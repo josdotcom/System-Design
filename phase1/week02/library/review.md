@@ -1,4 +1,4 @@
-# Library: Review Questions (answered Dec 8 + Dec 16)
+# Library: Review Questions (answered Dec 8 + Dec 16; Q3 on Jan 1)
 
 ## Q1. Tomorrow we add DVDs that can also be borrowed. What changes?
 
@@ -26,7 +26,19 @@
 
 ## Q3. Reserve a book and get notified when a copy comes back
 
-**Deferred:** it needs the Observer pattern (Week 3 `lld_notes.md` §3). Answer it right after reading that section.
+Answered Jan 1, after Week 3 `lld_notes.md` §3 Observer.
+
+- **Observer interface:** `BookListener { void onBookAvailable(Member member, Book book); }`
+- **Subject:** `LibraryService`, because the return happens there. (`Member` was the first answer; a member is the one waiting, not the one announcing.)
+- **New in `LibraryService`:**
+  - `Map<String, List<Member>> waiting`, keyed by ISBN, so a return of another book doesn't message Ravi.
+  - `reserve(int memberId, String isbn)` adds the member to `waiting`.
+  - `List<BookListener> listeners` and `subscribe(BookListener l)`.
+- **Notify:** in `returnBook`, after `member.removeLoan(loan)`. For the waiting member of that ISBN, call `onBookAvailable(member, book)` on every listener.
+- **One copy, many waiters:** notify the first in line and remove them, so a queue fits better than a list.
+- **Adding SMS or an audit log later:** a new class (`SmsNotifier implements BookListener`) plus one line in `LibraryMain`: `service.subscribe(new SmsNotifier())`. `LibraryService` is **not** opened (SOLID O).
+- **Your question, "a log on every return needs a service edit, doesn't it?":** yes. The loop above fires only when someone is waiting. A log on every return is a new **kind of event** (`onBookReturned(Loan loan)`), so the subject is edited once to announce it. Rule: a new reaction to an existing event = no subject edit; a new event = one subject edit, then any number of reactions.
+- **Mistake caught on the way:** said the SMS goes inside `returnBook`. That is the ✗ example from the notes: every new reaction would mean editing the subject.
 
 ## Q4. Two members borrow the last copy at the same instant
 

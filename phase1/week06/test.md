@@ -1,4 +1,4 @@
-# Week 6 Test (closed book, 45 min, 20 marks)
+# Week 6 Test (closed book, 45 min, 20 marks + Part D: 10 min, 4 marks)
 
 Write your answers on paper or in a separate file. Then open the answer key and self-grade honestly.
 
@@ -52,6 +52,16 @@ void addDebt(String from, String to, long paise) {
     owed.put(key, owed.getOrDefault(key, 0L) + paise);
 }
 ```
+
+## Part D: Job skills (4 marks, 10 extra minutes, scored separately)
+12. (2) SQL. Tables: `riders(id, name)` and `trips(id, rider_id, fare)`.
+   (a) Write a query that returns the names of riders who have never taken a trip. Don't use `NOT IN`.
+   (b) A teammate writes `WHERE id NOT IN (SELECT rider_id FROM trips)` and gets zero rows, although some riders clearly have no trip. What is the cause, and what is the one-line fix?
+13. (2) Spring Boot. Give the HTTP status code your API should return in each case (½ each):
+   (a) register with a blank email
+   (b) register with an email that already has an account
+   (c) a logged-in normal user calls an admin-only endpoint
+   (d) the service throws a `NullPointerException` that nobody handles
 
 ---
 
@@ -124,5 +134,18 @@ public class Game {
 owed.merge(key, paise, Long::sum);
 ```
 `ConcurrentHashMap.merge` does the read-add-write for that key as **one atomic operation** (it locks just that key's bin while it runs). (1 mark: the race, 1 mark: fix + why.) A `synchronized` method is also full marks.
+
+**12.** (a) Either one is full marks:
+```sql
+SELECT r.name FROM riders r
+WHERE NOT EXISTS (SELECT 1 FROM trips t WHERE t.rider_id = r.id);
+
+SELECT r.name FROM riders r
+LEFT JOIN trips t ON t.rider_id = r.id
+WHERE t.id IS NULL;
+```
+(1 mark.) (b) At least one `trips.rider_id` is `NULL`. `id NOT IN (…, NULL)` can never be true, because "is this id different from NULL?" is unknown, so every row is dropped. Fix: `NOT IN (SELECT rider_id FROM trips WHERE rider_id IS NOT NULL)`. (1 mark.)
+
+**13.** (a) **400** Bad Request. (b) **409** Conflict. (c) **403** Forbidden (the token is valid, so it isn't 401). (d) **500** Internal Server Error, with a fixed error body and no stack trace. (½ each.)
 
 </details>

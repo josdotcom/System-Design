@@ -1,4 +1,4 @@
-# Week 7 Test (closed book, 45 min, 20 marks)
+# Week 7 Test (closed book, 45 min, 20 marks + Part D: 10 min, 4 marks)
 
 Write your answers on paper or in a separate file. Then open the answer key and self-grade honestly.
 
@@ -40,6 +40,14 @@ public Hold hold(String user, Show show, List<String> seatIds) {
 }
 ```
 11. (2) Another version gives each seat its own `ReentrantLock` and locks the requested seats **in the order the user listed them**, then checks and marks them, then unlocks. User 1 asks for `[A1, B1]`, user 2 for `[B1, A1]`, at the same moment. Show what can happen, step by step, and fix it with one line.
+
+## Part D: Job skills (4 marks, 10 extra minutes, scored separately)
+12. (2) SQL.
+   (a) Four rows have the scores 90, 85, 85, 70. For each row, give the value of `ROW_NUMBER()`, `RANK()` and `DENSE_RANK()` with `OVER (ORDER BY score DESC)`.
+   (b) Why is `SELECT … FROM results WHERE DENSE_RANK() OVER (ORDER BY score DESC) <= 2` not allowed? What do you write instead (describe it, no full query needed)?
+13. (2) Spring Security.
+   (a) A teammate stores passwords as `SHA-256(password)`. Name two things that are wrong with that, and say what to use.
+   (b) A user logs out. An attacker stole that user's JWT a minute earlier, and it has 14 minutes left before `exp`. Can the attacker still use it? Why? Give one way to stop that.
 
 ---
 
@@ -85,5 +93,18 @@ public Hold hold(String user, Show show, List<String> seatIds) {
 ```
 
 **11.** User 1 locks A1. User 2 locks B1. User 1 now waits for B1 (held by user 2); user 2 waits for A1 (held by user 1). Neither can continue, and neither will ever unlock: a **deadlock**. Both requests hang forever (and so does anyone who later wants A1 or B1). Fix: **lock in a fixed order**: sort the ids first, e.g. `List<String> ordered = seatIds.stream().sorted().toList();`, and lock in that order. Now both users go for A1 first; one waits, the other gets both seats and releases them. (Locking per **show** instead also fixes it and is full marks.) (1 mark: the deadlock trace, 1 mark: the fix.)
+
+**12.** (a)
+
+| score | `ROW_NUMBER()` | `RANK()` | `DENSE_RANK()` |
+|---|---|---|---|
+| 90 | 1 | 1 | 1 |
+| 85 | 2 | 2 | 2 |
+| 85 | 3 | 2 | 2 |
+| 70 | 4 | 4 | 3 |
+
+(1 mark, all three columns right.) (b) `WHERE` runs before `SELECT`, and window functions are computed in the `SELECT` step, so the rank doesn't exist yet when `WHERE` runs. Compute the rank in an inner query or a CTE (`WITH ranked AS (…)`) and filter `rnk <= 2` in the outer query. (1 mark.)
+
+**13.** (a) Any two: it is **fast**, so an attacker with the stolen table can try billions of guesses; it has **no salt**, so equal passwords give equal hashes and precomputed tables work. Use a slow, salted password hash: **BCrypt** (or Argon2), through a `PasswordEncoder`. (1 mark.) (b) **Yes.** The server checks a JWT with the signing key alone and keeps no session, so logging out changes nothing on the server and the token is valid until `exp`. Stop it with a denylist of revoked token ids (in Redis, with a TTL equal to the token's remaining life), or with very short access tokens plus a server-side refresh token that logout deletes. (1 mark.)
 
 </details>

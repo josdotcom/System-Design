@@ -27,32 +27,32 @@ Files: `dsa_notes.md` · `dsa_problems.md` · `hld_notes.md` · `lld_notes.md` �
 ---
 
 ### Mon, Dec 28 (2h)
-- [ ] Read `dsa_notes.md` §1 Binary Search (15m)
-- [ ] DSA: #704 Binary Search, #35 Search Insert Position, #74 Search a 2D Matrix
-- [ ] HLD: `hld_notes.md` §1 Why cache, and where caches live
+- [x] Read `dsa_notes.md` §1 Binary Search (15m)
+- [x] DSA: #704 Binary Search, #35 Search Insert Position, #74 Search a 2D Matrix
+- [x] HLD: `hld_notes.md` §1 Why cache, and where caches live
 
 ### Tue, Dec 29 (2h)
-- [ ] DSA: #33 Search in Rotated Sorted Array ⭐, #153 Find Minimum in Rotated Sorted Array
-- [ ] LLD: `lld_notes.md` §1 Strategy, §2 Factory
-- [ ] LLD: `lld_exercise.md` **Part A** on paper (classes + fields). Send it to me
+- [x] DSA: #33 Search in Rotated Sorted Array ⭐, #153 Find Minimum in Rotated Sorted Array
+- [x] LLD: `lld_notes.md` §1 Strategy, §2 Factory
+- [x] LLD: `lld_exercise.md` **Part A** on paper (classes + fields). Send it to me
 
 ### Wed, Dec 30 (2h)
-- [ ] Read `dsa_notes.md` §2 Binary search on the answer (15m)
-- [ ] DSA: #875 Koko Eating Bananas ⭐, #1011 Capacity To Ship Packages Within D Days
-- [ ] **Redo #3 Longest Substring Without Repeating Characters cold** (20 min). Trace `"abba"` before submitting
-- [ ] HLD: `hld_notes.md` §2 Read/write strategies, §3 Eviction + the 3 classic cache failures
+- [x] Read `dsa_notes.md` §2 Binary search on the answer (15m)
+- [x] DSA: #875 Koko Eating Bananas ⭐, #1011 Capacity To Ship Packages Within D Days
+- [x] **Redo #3 Longest Substring Without Repeating Characters cold** (20 min). Trace `"abba"` before submitting
+- [x] HLD: `hld_notes.md` §2 Read/write strategies, §3 Eviction + the 3 classic cache failures
 
 ### Thu, Dec 31 (2h)
-- [ ] DSA: #34 Find First and Last Position of Element ⭐, #162 Find Peak Element
-- [ ] LLD: `lld_notes.md` §3 Observer, §4 Singleton, §5 Builder
-- [ ] LLD: right after §3 Observer, Library review **Q3** (reserve a book, get notified when a copy comes back) in `week02/library/review.md`
-- [ ] LLD: `lld_exercise.md` **Part B** on paper (who owns each action + which pattern goes where). Send it to me
+- [x] DSA: #34 Find First and Last Position of Element ⭐, #162 Find Peak Element
+- [x] LLD: `lld_notes.md` §3 Observer, §4 Singleton, §5 Builder
+- [x] LLD: right after §3 Observer, Library review **Q3** (reserve a book, get notified when a copy comes back) in `week02/library/review.md`
+- [x] LLD: `lld_exercise.md` **Part B** on paper (who owns each action + which pattern goes where). Send it to me
 
 ### Fri, Jan 1 (2h)
-- [ ] Read `dsa_notes.md` §3 Linked List (15m)
-- [ ] DSA: #206 Reverse Linked List ⭐, #21 Merge Two Sorted Lists ⭐
-- [ ] HLD warm-up (10m): flashcards from Weeks 1 and 2. Say **"quiz me"**
-- [ ] HLD: `hld_notes.md` §4 CDN, §5 Redis. Then answer the §6 practice questions out loud
+- [x] Read `dsa_notes.md` §3 Linked List (15m)
+- [x] DSA: #206 Reverse Linked List ⭐, #21 Merge Two Sorted Lists ⭐
+- [x] HLD warm-up (10m): flashcards from Weeks 1 and 2. Say **"quiz me"**
+- [x] HLD: `hld_notes.md` §4 CDN, §5 Redis. Then answer the §6 practice questions out loud
 
 ### Sat, Jan 2 (5h)
 - [ ] DSA block (2.5h): #141 Linked List Cycle, #876 Middle of the Linked List, #19 Remove Nth Node From End ⭐, #143 Reorder List, #2 Add Two Numbers

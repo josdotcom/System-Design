@@ -51,6 +51,18 @@ Overall split ≈ **DSA 50% · LLD 25% · HLD 20% · Behavioral/AI 5%**. In Phas
 | Mar 29 – Jul 18 | Phase 2 (Weeks 10–25) |
 | Jul 19–25 | 🏁 Final |
 
+**Job skills block, Weeks 4–8 (added Dec 31, 2026 after a market check).** Java backend postings ask for Spring Boot and SQL, and some online tests now include AI-written code to check. Each of these weeks has a `job_skills.md`, about 2 extra hours, with nothing else removed.
+
+| Wk | SQL (1 problem on Mon, Wed, Fri) | Spring Boot (Sat, 60 min, on your SecureAuth repo) | AI-code drill (Sun, 15 min) |
+|---|---|---|---|
+| 4 | SELECT, NULL, joins, self join | Core: beans, dependency injection, REST controllers, request flow | Paginator |
+| 5 | GROUP BY, aggregates, HAVING | Spring Data JPA, `@Transactional`, N+1 | "Thread-safe" visit counter |
+| 6 | Subqueries, IN / EXISTS, top per group | DTOs, validation, error handling, status codes | Wallet transfer |
+| 7 | Window functions: ranking, top N per group | Spring Security, BCrypt, JWT + your 2-minute project answer | Token store |
+| 8 | LAG / LEAD, running totals | Testing (JUnit, Mockito), running in production, 18-question bank | Database report method |
+
+The full Spring Boot project stays in Phase 2 (Weeks 21–22).
+
 **Running alongside Phase 1: job search starts in Week 1** (changed Nov 8: the market is slow and hiring takes months, so start the pipeline now). Budget about 1.5 hrs/week, mostly on weekends.
 
 | Wk | Job-search task |

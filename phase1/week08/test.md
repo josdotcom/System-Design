@@ -1,4 +1,4 @@
-# Week 8 Test (closed book, 45 min, 20 marks)
+# Week 8 Test (closed book, 45 min, 20 marks + Part D: 10 min, 4 marks)
 
 Write your answers on paper or in a separate file. Then open the answer key and self-grade honestly.
 
@@ -46,6 +46,14 @@ string longestPalindrome(string s) {
 9. (2) A teammate makes their LRU cache "thread-safe" like this: the map is a `ConcurrentHashMap`, `get` runs under a `ReadWriteLock`'s **read** lock, and `put` under its **write** lock. (a) What can go wrong, and with which two calls at the same moment? (b) What's the correct, simple fix?
 10. (1) Token bucket, capacity **5**, refill **2 per second**, new user. At t = 0 ms they send 5 requests; at t = 1200 ms they send 4; at t = 1500 ms they send 1. How many are allowed at each moment? Show the token count.
 11. (1) Behavioral. Here's an answer to "Tell me about a hard bug you fixed": *"Our system had lots of performance problems, so we looked into it as a team and found the database was slow. We optimized it and it was a success."* Name **three** things wrong with it, using the STAR rules.
+
+## Part D: Job skills (4 marks, 10 extra minutes, scored separately)
+12. (2) SQL. Table `sales(day, amount)` has these rows: `(1, 100)`, `(2, 50)`, `(3, 200)`, `(4, 200)`.
+   (a) Write a query that returns the days whose amount is higher than the day before. Which days does it return?
+   (b) Give the four values of `SUM(amount) OVER (ORDER BY day)`.
+13. (2) Spring Boot testing.
+   (a) Which kind of test would you write for each: (i) a business rule in a service, with the repository faked; (ii) "the controller returns 400 for a blank email"; (iii) a custom query method in a repository?
+   (b) In a Mockito test, what does `when(repo.findById(9L)).thenReturn(Optional.empty())` do, and what does `verify(repo).findById(9L)` do?
 
 ---
 
@@ -98,5 +106,17 @@ Failed messages still go out: workers commit the Kafka offset only after a succe
 **10.** t = 0: bucket starts full (5) → **5 allowed**, 0 left. t = 1200: +1200 × 2 / 1000 = **2.4** tokens → **2 allowed**, 2 denied, 0.4 left. t = 1500: +300 × 2 / 1000 = 0.6 → 1.0 → **1 allowed**, 0 left. (Full mark only with the fractions carried over.)
 
 **11.** Any three (⅓ each): says **"we"**, not what **I** did; **no specific** problem or steps (what was slow, how did you find it?); **no decision with a reason**; **no measurable result** ("a success" isn't one: give a number like "the report went from 40 s to 3 s"); no situation (which system, when) and no task (what was your job); no learning.
+
+**12.** (a)
+```sql
+WITH with_prev AS (
+    SELECT day, amount, LAG(amount) OVER (ORDER BY day) AS prev_amount
+    FROM sales
+)
+SELECT day FROM with_prev WHERE amount > prev_amount;
+```
+It returns **day 3** only (200 > 50). Day 1 has no previous row, and day 4 is equal, not higher. (1 mark: query + day 3. A self join on `s.day = p.day + 1` is also full marks.) (b) **100, 150, 350, 550.** (1 mark.)
+
+**13.** (a) (i) A plain JUnit + Mockito unit test, with no Spring started. (ii) `@WebMvcTest` with `MockMvc`. (iii) `@DataJpaTest`. (1 mark, all three; ½ for two.) (b) `when(…).thenReturn(…)` tells the fake repository what to answer when that method is called with that argument. `verify(…)` checks afterwards that the method really was called on the fake. (1 mark.)
 
 </details>
